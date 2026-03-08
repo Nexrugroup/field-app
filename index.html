@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#080809">
+<title>NEXRU Field App</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   NEXRU FIELD APP — FULL FLUID RESPONSIVE SYSTEM
+   Mobile: <640px  |  Tablet: 640–1023px  |  Desktop: 1024px+
+   Apple-style: fluid type, smooth transitions, safe-areas
+═══════════════════════════════════════════════════════ */
+
+/* ── RESET & BASE ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  height:100%;overflow:hidden;
+  background:#050506;color:#f0ebe0;
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  display:flex;justify-content:center;
+}
+
+/* ── DESIGN TOKENS ── */
+#app{
+  --blk:#080809;--deep:#0d0d10;--card:#131318;--card2:#1a1a21;
+  --bdr:#222230;--bdr2:#2e2e3c;
+  --gold:#c9a84c;--gold2:#e8cb72;
+  --gd:rgba(201,168,76,.10);--gb:rgba(201,168,76,.22);
+  --wht:#f0ebe0;--off:#bdb5a4;--muted:#6e6e7a;--faint:#3a3a46;
+  --grn:#34c759;--gnd:rgba(52,199,89,.12);
+  --blu:#0a84ff;--bld:rgba(10,132,255,.12);
+  --red:#ff453a;--rdd:rgba(255,69,58,.12);
+  --pur:#bf5af2;--pud:rgba(191,90,242,.12);
+  --ora:#ff9f0a;--ord:rgba(255,159,10,.12);
+  /* Fluid spacing */
+  --sp-xs:clamp(6px,1vw,10px);
+  --sp-sm:clamp(10px,1.5vw,16px);
+  --sp-md:clamp(14px,2vw,22px);
+  --sp-lg:clamp(20px,3vw,36px);
+  --sp-xl:clamp(28px,4vw,52px);
+  /* Nav */
+  --nav-w:clamp(180px,18vw,240px);
+  --nav-col:58px;
+  --hdr-h:54px;
+  --bot-nav:clamp(60px,8vh,72px);
+  /* Radius */
+  --r-sm:clamp(8px,1.2vw,12px);
+  --r-md:clamp(12px,1.8vw,18px);
+  --r-lg:clamp(16px,2.4vw,24px);
+  --r-xl:clamp(20px,3vw,32px);
+
+  width:100%;max-width:1600px;height:100%;height:100dvh;
+  display:flex;flex-direction:column;
+  background:var(--blk);color:var(--wht);
+  font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  position:relative;overflow:hidden;
+}
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+.hdr{
+  flex-shrink:0;
+  height:var(--hdr-h);
+  padding-top:env(safe-area-inset-top,0px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding-left:clamp(12px,2vw,20px);padding-right:clamp(12px,2vw,20px);
+  background:rgba(8,8,9,.97);
+  border-bottom:1px solid var(--bdr2);
+  position:relative;z-index:60;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.hdr::after{
+  content:'';position:absolute;bottom:0;left:8%;right:8%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gb),transparent);
+}
+.hdr-left{display:flex;align-items:center;gap:clamp(8px,1.2vw,12px)}
+.hdr-toggle{
+  width:clamp(30px,4vw,36px);height:clamp(30px,4vw,36px);
+  border-radius:var(--r-sm);border:.5px solid var(--bdr2);
+  background:var(--card2);color:var(--muted);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(14px,1.8vw,17px);transition:all .2s;flex-shrink:0;
+  -webkit-user-select:none;user-select:none;
+}
+.hdr-toggle:hover{background:var(--gd);color:var(--gold);border-color:var(--gb)}
+.hdr-toggle:active{transform:scale(.92)}
+.hdr-logo{display:flex;align-items:center;gap:clamp(6px,1vw,9px)}
+.hdr-dot{width:clamp(5px,0.8vw,8px);height:clamp(5px,0.8vw,8px);border-radius:50%;background:var(--gold)}
+.hdr-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(17px,2.2vw,22px);
+  font-weight:500;letter-spacing:clamp(1px,0.2vw,2px);
+}
+.hdr-right{display:flex;align-items:center;gap:clamp(6px,1vw,10px)}
+.hdr-screen-lbl{
+  font-size:clamp(9px,1.1vw,11px);font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--muted);
+}
+.hdr-badge{
+  font-size:clamp(8px,1vw,10px);font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--gold);
+  background:var(--gd);border:.5px solid var(--gb);
+  padding:clamp(3px,0.5vw,5px) clamp(8px,1.2vw,12px);border-radius:6px;
+}
+
+/* ══════════════════════════════════════
+   APP BODY LAYOUT
+══════════════════════════════════════ */
+.body{flex:1;display:flex;overflow:hidden;min-height:0}
+
+/* ══════════════════════════════════════
+   SIDEBAR — DESKTOP & TABLET
+══════════════════════════════════════ */
+.nav{
+  flex-shrink:0;
+  width:var(--nav-w);
+  background:rgba(5,5,6,.97);
+  border-right:1px solid var(--bdr2);
+  display:flex;flex-direction:column;
+  padding:clamp(8px,1vw,12px) clamp(6px,0.8vw,10px) 20px;
+  gap:2px;
+  overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;
+  transition:width .28s cubic-bezier(.4,0,.2,1);
+  position:relative;z-index:50;
+  will-change:width;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav.collapsed{width:var(--nav-col)}
+
+.nav-sec{
+  font-size:clamp(8px,0.9vw,10px);font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--faint);
+  padding:clamp(8px,1vw,12px) 10px clamp(3px,0.5vw,5px);
+  flex-shrink:0;white-space:nowrap;overflow:hidden;
+  transition:opacity .2s,height .2s,padding .2s;
+}
+.nav.collapsed .nav-sec{opacity:0;height:0;padding:0;margin:0;pointer-events:none}
+
+.tab{
+  flex-shrink:0;display:flex;align-items:center;
+  gap:clamp(8px,1vw,11px);
+  padding:clamp(9px,1.2vw,11px) clamp(9px,1.2vw,12px);
+  border-radius:var(--r-sm);cursor:pointer;
+  border-left:3px solid transparent;
+  transition:background .15s,border-color .15s,opacity .15s;
+  position:relative;white-space:nowrap;overflow:hidden;
+  min-height:clamp(40px,5vh,46px);
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+}
+.tab:hover:not(.on){background:rgba(255,255,255,.04)}
+.tab:hover:not(.on) .tl{color:var(--off)}
+.tab.on{
+  background:linear-gradient(90deg,rgba(201,168,76,.14),rgba(201,168,76,.03));
+  border-left-color:var(--gold);
+}
+.tab:active{opacity:.75}
+.ti{font-size:clamp(16px,1.8vw,19px);line-height:1;flex-shrink:0;width:clamp(20px,2vw,24px);text-align:center}
+.tl{
+  font-size:clamp(12px,1.3vw,14px);font-weight:500;color:var(--muted);
+  transition:color .15s,opacity .2s,width .2s;white-space:nowrap;
+  overflow:hidden;
+}
+.tab.on .tl{color:var(--gold);font-weight:600}
+.nav.collapsed .tl{opacity:0;width:0;max-width:0}
+.nav.collapsed .tab{
+  padding:clamp(9px,1.2vw,11px);justify-content:center;
+  border-left:none;border-top:2px solid transparent;border-radius:var(--r-sm);
+}
+.nav.collapsed .tab.on{background:var(--gd);border-top-color:var(--gold)}
+
+/* Tooltip when collapsed — desktop only */
+.nav.collapsed .tab::after{
+  content:attr(data-label);
+  position:absolute;left:calc(var(--nav-col) + 10px);
+  background:var(--card2);color:var(--wht);
+  font-size:12px;font-weight:600;
+  padding:7px 14px;border-radius:var(--r-sm);
+  border:.5px solid var(--bdr2);
+  white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity .15s;
+  z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.7);
+}
+.nav.collapsed .tab:hover::after{opacity:1}
+
+/* Notif dot */
+.notif-dot{
+  position:absolute;top:8px;right:8px;
+  width:7px;height:7px;background:var(--red);
+  border-radius:50%;border:1.5px solid var(--blk);
+}
+
+/* ══════════════════════════════════════
+   MAIN CONTENT
+══════════════════════════════════════ */
+.content{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  min-width:0;background:var(--blk);
+  scroll-behavior:smooth;
+}
+.screen{
+  display:none;
+  padding:clamp(14px,2.5vw,32px);
+  padding-bottom:clamp(32px,4vw,56px);
+  animation:nxFade .2s ease;
+  min-height:100%;
+}
+.screen.on{display:block}
+@keyframes nxFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════════════════════════════════════
+   FLUID GRID UTILITIES
+══════════════════════════════════════ */
+/* Auto 2-col */
+.nx2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap:var(--sp-sm);
+}
+/* Auto 3-col */
+.nx3{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));
+  gap:var(--sp-sm);
+}
+/* Auto 4-col — collapses gracefully */
+.nx4{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));
+  gap:var(--sp-sm);
+}
+.nxcol{display:flex;flex-direction:column;gap:var(--sp-sm)}
+.gap{margin-bottom:var(--sp-lg)}
+.gap-sm{margin-bottom:var(--sp-sm)}
+
+/* ── TYPOGRAPHY ── */
+.slbl{
+  font-size:clamp(9px,1.1vw,11px);font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:clamp(10px,1.5vw,16px);
+  display:flex;align-items:center;gap:10px;
+}
+.slbl::after{content:'';flex:1;height:.5px;background:var(--bdr2)}
+.peyebrow{
+  font-size:clamp(9px,1.1vw,11px);font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:clamp(4px,0.6vw,6px);
+}
+.ptitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,4.5vw,52px);
+  font-weight:400;color:var(--wht);line-height:1.1;
+  margin-bottom:clamp(4px,0.6vw,8px);
+}
+.psub{
+  font-size:clamp(12px,1.4vw,15px);color:var(--muted);
+  margin-bottom:clamp(16px,2.5vw,32px);line-height:1.5;
+}
+
+/* ══════════════════════════════════════
+   HERO BLOCK
+══════════════════════════════════════ */
+.hero{
+  background:linear-gradient(145deg,#18180e,#111108 40%,#0d0d16);
+  border:.5px solid var(--bdr2);
+  border-radius:var(--r-lg);
+  padding:var(--sp-md);
+  position:relative;overflow:hidden;
+  margin-bottom:var(--sp-sm);
+}
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2) 60%,transparent);
+}
+.hero::after{
+  content:'';position:absolute;top:-30%;right:-5%;
+  width:min(280px,60vw);height:min(280px,60vw);
+  background:radial-gradient(circle,rgba(201,168,76,.07),transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-lbl{
+  font-size:clamp(9px,1.1vw,11px);font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:clamp(4px,0.6vw,6px);
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(24px,4.5vw,52px);
+  font-weight:400;line-height:1.1;margin-bottom:4px;
+}
+.hero-loc{
+  font-size:clamp(11px,1.3vw,14px);color:var(--muted);
+  margin-bottom:var(--sp-sm);
+}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(6px,1.2vw,14px);
+}
+.hstat{
+  background:rgba(0,0,0,.5);
+  border-radius:var(--r-sm);
+  padding:clamp(8px,1.5vw,16px) clamp(6px,1vw,12px);
+  text-align:center;border:.5px solid rgba(255,255,255,.04);
+}
+.hstat-v{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(20px,3.5vw,38px);
+  font-weight:500;color:var(--gold);line-height:1;cursor:pointer;
+}
+.hstat-l{
+  font-size:clamp(7px,1vw,10px);color:var(--muted);
+  margin-top:3px;letter-spacing:.8px;text-transform:uppercase;
+}
+.hstat-controls{display:flex;justify-content:center;gap:5px;margin-top:5px}
+.hstat-btn{
+  width:clamp(22px,3vw,28px);height:clamp(22px,3vw,28px);
+  border-radius:7px;border:.5px solid var(--bdr2);
+  background:var(--card2);color:var(--gold);
+  font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.hstat-btn:active{background:var(--gd);transform:scale(.88)}
+
+/* ══════════════════════════════════════
+   CARDS & SURFACES
+══════════════════════════════════════ */
+.ac{
+  background:var(--card);border:.5px solid var(--bdr2);
+  border-radius:var(--r-md);
+  padding:var(--sp-sm) var(--sp-sm);
+  cursor:pointer;transition:all .18s;
+  position:relative;overflow:hidden;
+}
+.ac.hl{background:linear-gradient(145deg,#201a0c,#14110a);border-color:var(--gb)}
+.ac.hl::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent)}
+.ac:active{transform:scale(.97)}
+.ac-ico{font-size:clamp(22px,3.5vw,34px);margin-bottom:clamp(6px,1vw,12px);display:block}
+.ac-lbl{font-size:clamp(11px,1.4vw,14px);font-weight:600;color:var(--wht)}
+.ac-sub{font-size:clamp(9px,1vw,11px);color:var(--muted);margin-top:3px}
+
+.kpi-card{
+  background:var(--card);border:.5px solid var(--bdr2);
+  border-radius:var(--r-md);
+  padding:clamp(14px,2vw,22px) clamp(10px,1.5vw,18px);
+  text-align:center;position:relative;overflow:hidden;
+  transition:transform .18s;
+}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent)}
+.kpi-card:active{transform:scale(.97)}
+.kpi-v{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,3.5vw,42px);
+  font-weight:500;color:var(--gold);line-height:1;cursor:pointer;
+}
+.kpi-l{font-size:clamp(8px,1vw,10px);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.kpi-ico{font-size:clamp(20px,2.5vw,28px);margin-bottom:clamp(6px,0.8vw,10px)}
+
+/* FEED */
+.feed{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-md);padding:var(--sp-sm);
+}
+.frow{
+  display:flex;gap:var(--sp-sm);
+  padding:var(--sp-xs) 0;
+  border-bottom:.5px solid var(--bdr);
+  align-items:flex-start;
+}
+.frow:first-child{padding-top:0}
+.frow:last-child{border-bottom:none;padding-bottom:0}
+.fdot-col{display:flex;flex-direction:column;align-items:center;padding-top:4px;flex-shrink:0}
+.fdot{width:8px;height:8px;border-radius:50%}
+.fline{width:1px;flex:1;background:var(--bdr);margin-top:5px;min-height:14px}
+.frow:last-child .fline{display:none}
+.ftxt{font-size:clamp(11px,1.3vw,14px);color:var(--off);line-height:1.5}
+.ftxt strong{color:var(--wht);font-weight:600}
+.ftime{font-size:clamp(9px,1vw,11px);color:var(--muted);margin-top:2px}
+
+/* ALERT */
+.alert{
+  border-radius:var(--r-md);
+  padding:var(--sp-sm) var(--sp-sm);
+  margin-bottom:var(--sp-sm);
+  display:flex;align-items:center;gap:var(--sp-sm);
+  cursor:pointer;transition:opacity .15s;
+}
+.alert.gold{background:rgba(201,168,76,.08);border:.5px solid var(--gb)}
+.alert:active{opacity:.7}
+.alert-ico{font-size:clamp(18px,2.5vw,26px);flex-shrink:0}
+.alert-ttl{font-size:clamp(12px,1.4vw,14px);font-weight:600;color:var(--wht)}
+.alert-sub{font-size:clamp(10px,1.1vw,12px);color:var(--muted);margin-top:2px}
+.alert-chev{color:var(--faint);font-size:20px;flex-shrink:0}
+
+/* LCARD */
+.lcard{
+  background:linear-gradient(135deg,#14120a,#0e0e14);
+  border:.5px solid var(--gb);border-radius:var(--r-md);
+  padding:clamp(11px,1.5vw,16px) var(--sp-sm);
+  display:flex;align-items:center;gap:var(--sp-sm);
+  cursor:pointer;transition:all .18s;
+  margin-bottom:var(--sp-xs);
+}
+.lcard:active{transform:scale(.98);opacity:.8}
+.lcard-ico{font-size:clamp(20px,2.5vw,28px);flex-shrink:0}
+.lcard-lbl{font-size:clamp(8px,1vw,10px);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.lcard-url{font-size:clamp(11px,1.3vw,14px);color:var(--off);font-weight:500}
+.lcard-chev{color:var(--faint);font-size:20px;flex-shrink:0;margin-left:auto}
+
+/* RCARD */
+.rcard{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-md);
+  padding:clamp(11px,1.5vw,16px) var(--sp-sm);
+  display:flex;align-items:center;gap:var(--sp-sm);
+  cursor:pointer;transition:all .18s;
+  position:relative;overflow:hidden;
+  margin-bottom:var(--sp-xs);
+}
+.rcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0 2px 2px 0}
+.rc-g::before{background:var(--gold)}.rc-b::before{background:var(--blu)}
+.rc-gr::before{background:var(--grn)}.rc-p::before{background:var(--pur)}.rc-r::before{background:var(--red)}
+.rcard:active{transform:scale(.98)}
+.rava{
+  width:clamp(40px,5vw,54px);height:clamp(40px,5vw,54px);
+  border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(18px,2.5vw,26px);flex-shrink:0;
+}
+.av-g{background:var(--gd)}.av-b{background:var(--bld)}.av-gr{background:var(--gnd)}.av-p{background:var(--pud)}.av-r{background:var(--rdd)}
+.rinfo{flex:1;min-width:0}
+.rname{font-size:clamp(12px,1.5vw,15px);font-weight:600;color:var(--wht)}
+.rpos{font-size:clamp(10px,1.1vw,12px);color:var(--muted);margin-top:2px;line-height:1.4}
+.rtags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.tag{
+  font-size:clamp(7px,0.9vw,10px);font-weight:700;
+  letter-spacing:.7px;text-transform:uppercase;
+  padding:2px clamp(5px,0.8vw,9px);border-radius:5px;
+}
+.tg{background:var(--gd);color:var(--gold)}
+.tb{background:var(--bld);color:var(--blu)}
+.tgr{background:var(--gnd);color:var(--grn)}
+.tp{background:var(--pud);color:var(--pur)}
+.tr{background:var(--rdd);color:var(--red)}
+.rchev{color:var(--faint);font-size:18px;flex-shrink:0}
+
+/* PLAN */
+.plan{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-md);padding:var(--sp-sm);
+  margin-bottom:var(--sp-xs);
+}
+.phd{display:flex;gap:var(--sp-xs);align-items:flex-start;margin-bottom:var(--sp-xs)}
+.pnum{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--gd);border:.5px solid var(--gb);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:var(--gold);flex-shrink:0;
+}
+.pttl{font-size:clamp(12px,1.4vw,15px);font-weight:600;color:var(--wht);padding-top:3px}
+.pbody{font-size:clamp(11px,1.2vw,13px);color:var(--muted);line-height:1.65;padding-left:38px}
+.ptags{display:flex;gap:5px;flex-wrap:wrap;padding-left:38px;margin-top:7px}
+
+/* EVENTS */
+.ecard{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-md);
+  padding:clamp(11px,1.5vw,16px) var(--sp-sm);
+  display:flex;gap:var(--sp-sm);
+  cursor:pointer;transition:all .18s;
+  margin-bottom:var(--sp-xs);
+}
+.ecard.now{border-color:var(--gb);background:linear-gradient(135deg,rgba(201,168,76,.06),#000)}
+.ecard.dim{opacity:.72}
+.ecard:active{transform:scale(.98)}
+.edbox{
+  width:clamp(42px,5vw,58px);min-height:52px;
+  border-radius:var(--r-sm);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex-shrink:0;text-align:center;
+}
+.ed-g{background:var(--gd);border:.5px solid var(--gb)}
+.ed-b{background:var(--bld)}.ed-gr{background:var(--gnd)}.ed-m{background:var(--card2)}
+.emo{font-size:clamp(7px,0.9vw,9px);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.edy{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2.5vw,24px);font-weight:600;line-height:1.1}
+.ed-g .emo,.ed-g .edy{color:var(--gold)}.ed-b .emo,.ed-b .edy{color:var(--blu)}
+.ed-gr .emo,.ed-gr .edy{color:var(--grn)}.ed-m .emo,.ed-m .edy{color:var(--muted)}
+.einfo{flex:1;min-width:0}
+.ename{font-size:clamp(11px,1.4vw,14px);font-weight:600;color:var(--wht);line-height:1.35}
+.eloc{font-size:clamp(10px,1.1vw,12px);color:var(--muted);margin-top:3px}
+.egoal{font-size:clamp(10px,1.1vw,12px);color:var(--off);margin-top:4px;line-height:1.5}
+.etags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.prep{
+  background:rgba(201,168,76,.06);border:.5px solid var(--gb);
+  border-radius:var(--r-md);padding:var(--sp-sm);
+}
+.prep-ttl{font-size:clamp(9px,1vw,10px);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:clamp(10px,1.5vw,14px)}
+.prow{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+.prow:last-child{margin-bottom:0}
+.pno{color:var(--gold);font-weight:700;font-size:clamp(12px,1.4vw,14px);flex-shrink:0}
+.ptxt{font-size:clamp(11px,1.3vw,13px);color:var(--off);line-height:1.55}
+
+/* ══════════════════════════════════════
+   FORMS
+══════════════════════════════════════ */
+.fcard{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-lg);padding:var(--sp-md);
+}
+.field{margin-bottom:clamp(10px,1.5vw,16px)}
+.flbl{
+  display:block;font-size:clamp(8px,1vw,10px);
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:5px;
+}
+.fin,.fsel,.fta{
+  width:100%;background:var(--card2);border:.5px solid var(--bdr2);
+  color:var(--wht);
+  font-family:'DM Sans',-apple-system,sans-serif;
+  font-size:clamp(14px,1.4vw,16px);
+  padding:clamp(10px,1.3vw,13px) clamp(12px,1.5vw,15px);
+  border-radius:var(--r-sm);
+  outline:none;transition:border-color .18s,box-shadow .18s;
+  -webkit-appearance:none;appearance:none;
+}
+.fin:focus,.fsel:focus,.fta:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,168,76,.12);
+}
+.fin::placeholder,.fta::placeholder{color:var(--faint)}
+.fsel{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236e6e7a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:38px;cursor:pointer;
+}
+.fsel option{background:#1a1a21}
+.fta{min-height:88px;resize:vertical;line-height:1.55}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px)}
+.fbtn{
+  width:100%;background:var(--gold);color:var(--blk);
+  font-family:'DM Sans',sans-serif;font-size:clamp(11px,1.2vw,13px);
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:clamp(12px,1.5vw,15px);border:none;border-radius:var(--r-sm);
+  cursor:pointer;transition:all .18s;margin-top:8px;display:block;
+}
+.fbtn:active{transform:scale(.97);opacity:.9}
+.fbtn-g{
+  width:100%;background:transparent;color:var(--muted);
+  font-family:'DM Sans',sans-serif;font-size:clamp(10px,1.1vw,11px);
+  font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  padding:clamp(10px,1.3vw,13px);border:.5px solid var(--bdr2);
+  border-radius:var(--r-sm);cursor:pointer;transition:all .18s;
+  margin-top:8px;display:block;
+}
+.fbtn-sm{
+  background:var(--gold);color:var(--blk);
+  font-family:'DM Sans',sans-serif;font-size:clamp(10px,1.1vw,11px);
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:clamp(7px,1vw,9px) clamp(12px,1.5vw,16px);
+  border:none;border-radius:7px;cursor:pointer;transition:all .18s;
+}
+.fbtn-sm:active{transform:scale(.95)}
+
+/* ── LEAD LIST ── */
+.ldc{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-md);
+  padding:clamp(10px,1.5vw,16px) var(--sp-sm);
+  display:flex;align-items:flex-start;gap:12px;margin-bottom:var(--sp-xs);
+}
+.ldav{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ldnm{font-size:clamp(12px,1.4vw,15px);font-weight:600;color:var(--wht)}
+.ldmt{font-size:clamp(10px,1.1vw,12px);color:var(--muted);margin-top:2px}
+.ldno{font-size:clamp(10px,1.1vw,12px);color:var(--off);margin-top:3px}
+.ldbdg{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:6px;flex-shrink:0;margin-left:auto}
+
+/* ── PORTALS ── */
+.pcrd{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-md);
+  padding:clamp(14px,2vw,22px) clamp(12px,1.8vw,18px);
+  text-align:center;cursor:pointer;transition:all .18s;
+  position:relative;overflow:hidden;
+}
+.pcrd::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px}
+.pc-g::before{background:var(--gold)}.pc-b::before{background:var(--blu)}
+.pc-gr::before{background:var(--grn)}.pc-p::before{background:var(--pur)}
+.pcrd:active{transform:scale(.96)}
+.pcico{font-size:clamp(24px,4vw,36px);margin-bottom:9px;display:block}
+.pcnm{font-size:clamp(11px,1.4vw,14px);font-weight:600;color:var(--wht)}
+.pcdsc{font-size:clamp(9px,1.1vw,12px);color:var(--muted);margin-top:3px;line-height:1.4}
+.pcwide{grid-column:1/-1;display:flex;align-items:center;gap:16px;text-align:left;padding:clamp(12px,1.8vw,18px) var(--sp-sm)}
+.pcwide .pcico{margin:0;flex-shrink:0}
+
+/* MEMBERSHIP CARD */
+.mcard{
+  background:linear-gradient(145deg,#1a1408,#100d06);
+  border:.5px solid var(--gb);border-radius:var(--r-lg);
+  padding:var(--sp-md);position:relative;overflow:hidden;
+  margin-bottom:var(--sp-sm);
+}
+.mcard::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,var(--gold),var(--gold2) 60%,transparent)}
+.mc-l{font-size:clamp(8px,1vw,10px);font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.mc-n{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.8vw,28px);font-weight:500;color:var(--wht);margin-bottom:2px}
+.mc-r{font-size:clamp(10px,1.2vw,13px);color:var(--muted);margin-bottom:12px}
+.mcbdgs{display:flex;gap:5px;flex-wrap:wrap}
+.mcb{font-size:clamp(8px,1vw,10px);font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:6px;border:.5px solid}
+.mcb-g{background:var(--gd);color:var(--gold);border-color:var(--gb)}
+.mcb-gr{background:var(--gnd);color:var(--grn);border-color:rgba(52,199,89,.25)}
+.mcb-b{background:var(--bld);color:var(--blu);border-color:rgba(10,132,255,.25)}
+
+/* BROW */
+.brow{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-md);padding:clamp(11px,1.5vw,16px) var(--sp-sm);
+  display:flex;gap:12px;align-items:center;margin-bottom:var(--sp-xs);
+}
+.bico{font-size:clamp(18px,2.5vw,26px);flex-shrink:0}
+.bttl{font-size:clamp(12px,1.4vw,14px);font-weight:600;color:var(--wht)}
+.bdsc{font-size:clamp(10px,1.1vw,12px);color:var(--muted);margin-top:2px}
+
+/* PIPC */
+.pipc{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-md);padding:var(--sp-sm);
+  margin-bottom:var(--sp-xs);cursor:pointer;transition:all .18s;
+}
+.pipc:active{transform:scale(.98)}
+.piphd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:10px}
+.piorg{font-size:clamp(12px,1.4vw,15px);font-weight:600;color:var(--wht)}
+.pipb{font-size:clamp(8px,1vw,10px);font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:6px;flex-shrink:0}
+.pb-m{background:var(--gnd);color:var(--grn)}.pb-a{background:var(--bld);color:var(--blu)}
+.pb-t{background:var(--gd);color:var(--gold)}.pb-at{background:var(--pud);color:var(--pur)}
+.pipdsc{font-size:clamp(10px,1.2vw,13px);color:var(--muted);line-height:1.55;margin-bottom:8px}
+.pipval{font-size:clamp(10px,1.1vw,12px);color:var(--gold);font-weight:600;display:flex;align-items:center;gap:5px}
+.pipval::before{content:'◆';font-size:7px}
+
+/* CONNECT */
+.connect-hero{
+  background:linear-gradient(145deg,#18180e,#0d0d16);
+  border:.5px solid var(--gb);border-radius:var(--r-xl);
+  padding:var(--sp-lg) var(--sp-md);
+  text-align:center;position:relative;overflow:hidden;margin-bottom:var(--sp-sm);
+}
+.connect-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),transparent)}
+.connect-av{
+  width:clamp(60px,10vw,88px);height:clamp(60px,10vw,88px);
+  border-radius:50%;background:var(--gd);border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(26px,4vw,40px);
+  margin:0 auto clamp(12px,2vw,18px);
+}
+.connect-name{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.5vw,38px);font-weight:400;color:var(--wht);margin-bottom:4px}
+.connect-title{font-size:clamp(11px,1.3vw,14px);color:var(--muted);margin-bottom:clamp(16px,2.5vw,28px)}
+.connect-info{
+  display:flex;flex-direction:column;gap:9px;
+  margin-bottom:clamp(16px,2.5vw,28px);
+  text-align:left;max-width:340px;margin-left:auto;margin-right:auto;
+}
+.ci-row{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.04);border-radius:10px;padding:9px 13px}
+.ci-ico{font-size:17px;flex-shrink:0}
+.ci-val{font-size:clamp(12px,1.3vw,14px);color:var(--off)}
+.connect-cta{
+  width:100%;max-width:300px;margin:0 auto;
+  background:var(--gold);color:var(--blk);
+  font-family:'DM Sans',sans-serif;font-size:clamp(12px,1.3vw,14px);
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:clamp(13px,2vw,18px);border:none;border-radius:var(--r-md);
+  cursor:pointer;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.connect-cta:active{transform:scale(.97)}
+
+/* PARTNER GRID */
+.pgrd-filter{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.pf-btn{
+  font-size:clamp(8px,1vw,10px);font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  padding:clamp(5px,0.7vw,7px) clamp(9px,1.2vw,13px);
+  border-radius:8px;border:.5px solid var(--bdr2);
+  background:var(--card);color:var(--muted);cursor:pointer;transition:all .18s;
+}
+.pf-btn.on{background:var(--gold);color:var(--blk);border-color:var(--gold)}
+.pf-btn:active{transform:scale(.94)}
+.partner-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(190px,45%),1fr));
+  gap:var(--sp-sm);margin-bottom:var(--sp-md);
+}
+.pgcard{
+  background:var(--card);border:.5px solid var(--bdr);
+  border-radius:var(--r-md);padding:var(--sp-sm);
+  position:relative;overflow:hidden;transition:all .18s;
+}
+.pgcard:active{transform:scale(.97)}
+.pgcard::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px}
+.pgcard.pc-gold::before{background:linear-gradient(90deg,var(--gold),transparent)}
+.pgcard.pc-blue::before{background:linear-gradient(90deg,var(--blu),transparent)}
+.pgcard.pc-green::before{background:linear-gradient(90deg,var(--grn),transparent)}
+.pgcard.pc-pur::before{background:linear-gradient(90deg,var(--pur),transparent)}
+.pgcard.pc-red::before{background:linear-gradient(90deg,var(--red),transparent)}
+.pgcard.pc-ora::before{background:linear-gradient(90deg,var(--ora),transparent)}
+.plogo{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:9px;border:.5px solid var(--bdr);background:var(--card2)}
+.pcatbdg{font-size:clamp(8px,0.9vw,9px);font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:2px 7px;border-radius:5px;display:inline-block;margin-bottom:5px}
+.pbiz{font-size:clamp(11px,1.4vw,14px);font-weight:600;color:var(--wht);margin-bottom:3px;line-height:1.3}
+.pdsc{font-size:clamp(9px,1.1vw,11px);color:var(--muted);line-height:1.5;margin-bottom:9px}
+.pbtns{display:flex;gap:5px}
+.pbtn-visit{flex:1;background:transparent;color:var(--off);border:.5px solid var(--bdr2);border-radius:7px;padding:clamp(6px,0.9vw,8px) 5px;font-family:'DM Sans',sans-serif;font-size:clamp(8px,1vw,10px);font-weight:600;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:3px}
+.pbtn-lead{flex:1;background:var(--gold);color:var(--blk);border:none;border-radius:7px;padding:clamp(6px,0.9vw,8px) 5px;font-family:'DM Sans',sans-serif;font-size:clamp(8px,1vw,10px);font-weight:700;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
+
+/* SUBS */
+.sub-stat{background:rgba(0,0,0,.5);border-radius:10px;padding:clamp(8px,1.2vw,13px) 6px;text-align:center;border:.5px solid rgba(52,199,89,.12)}
+.sub-stat-v{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2.5vw,26px);font-weight:500;color:var(--grn);line-height:1}
+.sub-stat-l{font-size:clamp(7px,0.9vw,9px);color:var(--muted);margin-top:3px;letter-spacing:.8px;text-transform:uppercase}
+.sub-search{width:100%;background:var(--card2);border:.5px solid var(--bdr2);color:var(--wht);font-family:'DM Sans',sans-serif;font-size:clamp(13px,1.4vw,15px);padding:clamp(10px,1.3vw,13px) 14px;border-radius:var(--r-sm);outline:none;transition:border-color .18s;margin-bottom:12px}
+.sub-search:focus{border-color:var(--grn)}
+.sub-search::placeholder{color:var(--faint)}
+
+/* LISTS */
+.lt-inp{flex:1;min-width:0;background:var(--card2);border:.5px solid var(--bdr2);color:var(--wht);font-family:'DM Sans',sans-serif;font-size:clamp(13px,1.3vw,15px);padding:clamp(9px,1.2vw,12px) 13px;border-radius:10px;outline:none;transition:border-color .18s}
+.lt-inp:focus{border-color:var(--gold)}
+.lt-inp::placeholder{color:var(--faint)}
+.list-item{background:var(--card);border:.5px solid var(--bdr);border-radius:11px;padding:clamp(10px,1.3vw,13px) clamp(12px,1.5vw,16px);display:flex;align-items:center;gap:11px;margin-bottom:7px;transition:all .18s}
+.list-item.done .li-text{text-decoration:line-through;color:var(--muted)}
+.li-check{width:clamp(20px,2.5vw,24px);height:clamp(20px,2.5vw,24px);border-radius:6px;border:.5px solid var(--bdr2);background:var(--card2);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;font-size:12px}
+.li-check.checked{background:var(--grn);border-color:var(--grn);color:#fff}
+.li-text{flex:1;font-size:clamp(12px,1.4vw,15px);color:var(--wht);min-width:0}
+.li-del{color:var(--faint);cursor:pointer;font-size:18px;flex-shrink:0;padding:0 3px}
+
+/* SUBTABS */
+.subtabs{display:flex;gap:4px;margin-bottom:14px;background:var(--card);border-radius:var(--r-sm);padding:3px}
+.subtab{flex:1;padding:clamp(7px,1vw,9px);text-align:center;border-radius:clamp(7px,1vw,10px);cursor:pointer;font-size:clamp(10px,1.3vw,13px);font-weight:600;color:var(--muted);transition:all .18s}
+.subtab.on{background:var(--gold);color:var(--blk)}
+.subtab:active{transform:scale(.96)}
+
+/* UPLOAD */
+.upload-zone{border:1.5px dashed var(--bdr2);border-radius:var(--r-md);padding:var(--sp-lg) 20px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:12px}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--gold);background:var(--gd)}
+.uz-ico{font-size:clamp(32px,5vw,48px);margin-bottom:9px;display:block}
+.uz-ttl{font-size:clamp(13px,1.7vw,17px);font-weight:600;color:var(--wht);margin-bottom:4px}
+.uz-sub{font-size:clamp(10px,1.2vw,13px);color:var(--muted)}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(110px,45%),1fr));gap:8px;margin-bottom:12px}
+.img-thumb{border-radius:9px;overflow:hidden;position:relative;aspect-ratio:1;cursor:pointer}
+.img-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* PROFILE */
+.profile-section{background:var(--card);border:.5px solid var(--bdr2);border-radius:var(--r-md);padding:var(--sp-sm);margin-bottom:12px}
+.profile-section-ttl{font-size:clamp(8px,1vw,10px);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.profile-section-ttl::after{content:'';flex:1;height:.5px;background:var(--bdr2)}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}
+.social-row{display:flex;align-items:center;gap:9px;background:var(--card2);border:.5px solid var(--bdr2);border-radius:9px;padding:8px 11px}
+.social-ico{font-size:17px;flex-shrink:0;width:22px;text-align:center}
+.social-inp{flex:1;background:transparent;border:none;color:var(--wht);font-family:'DM Sans',sans-serif;font-size:clamp(12px,1.3vw,14px);outline:none}
+.social-inp::placeholder{color:var(--faint)}
+
+/* LEGAL */
+.legal-notice{background:rgba(110,110,122,.06);border:.5px solid var(--bdr);border-radius:var(--r-md);padding:var(--sp-sm);margin-top:var(--sp-md)}
+.legal-lbl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.legal-txt{font-size:clamp(10px,1.1vw,12px);color:var(--muted);line-height:1.7}
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+.toast-wrap{
+  position:fixed;
+  top:max(env(safe-area-inset-top,0px) + 12px, 16px);
+  right:clamp(12px,3vw,24px);
+  z-index:9999;pointer-events:none;
+  max-width:min(360px,calc(100vw - 28px));
+}
+.toast{
+  background:rgba(20,20,28,.97);border:.5px solid var(--bdr2);
+  border-left:3px solid var(--grn);border-radius:var(--r-md);
+  padding:clamp(11px,1.5vw,15px) clamp(14px,2vw,18px);
+  font-size:clamp(12px,1.3vw,14px);color:var(--off);
+  box-shadow:0 8px 32px rgba(0,0,0,.7);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  display:none;
+  animation:tin .28s ease,tout .28s ease 2.7s forwards;
+}
+.toast.show{display:block}
+.toast.gold{border-left-color:var(--gold)}
+.toast.blue{border-left-color:var(--blu)}
+@keyframes tin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tout{from{opacity:1}to{opacity:0}}
+
+/* ══════════════════════════════════════
+   MODAL — Apple sheet style
+══════════════════════════════════════ */
+#nxmodal{
+  display:none;position:fixed;inset:0;z-index:10000;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  align-items:flex-end;justify-content:center;
+}
+#nxmodal.open{display:flex}
+#nxmsheet{
+  background:var(--deep);
+  border:.5px solid var(--bdr2);
+  border-radius:clamp(18px,3vw,28px) clamp(18px,3vw,28px) 0 0;
+  width:100%;max-width:700px;
+  padding:6px clamp(18px,3vw,36px) max(env(safe-area-inset-bottom,0px) + 32px,48px);
+  animation:shup .3s cubic-bezier(.34,1.56,.64,1);
+  max-height:88dvh;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+@keyframes shup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+#nxmodal .pill{width:36px;height:4px;background:var(--bdr2);border-radius:2px;margin:8px auto 18px}
+#nxmodal .mttl{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3vw,28px);font-weight:400;color:var(--wht);margin-bottom:8px}
+#nxmodal .mbody{font-size:clamp(12px,1.4vw,14px);color:var(--muted);line-height:1.75}
+#nxmodal .mbody strong{color:var(--wht);font-weight:600}
+#nxmodal .mbody em{color:var(--off);font-style:italic}
+#nxmodal .mgold{color:var(--gold)!important}
+#nxmodal .mbtn{width:100%;border:none;border-radius:var(--r-md);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:clamp(13px,1.8vw,16px);transition:all .18s;display:block;margin-top:9px}
+#nxmodal .mbtn-g{background:var(--gold);color:var(--blk);font-size:clamp(11px,1.2vw,13px)}
+#nxmodal .mbtn-gh{background:transparent;color:var(--gold);font-size:clamp(11px,1.2vw,13px);border:.5px solid var(--gb)}
+
+/* ══════════════════════════════════════
+   LIGHTBOX
+══════════════════════════════════════ */
+#nxlightbox{display:none;position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.93);align-items:center;justify-content:center;cursor:pointer}
+#nxlightbox.open{display:flex}
+#nxlightbox img{max-width:90vw;max-height:90dvh;border-radius:var(--r-md);object-fit:contain}
+#nxlightbox .lb-close{position:absolute;top:max(env(safe-area-inset-top,16px),20px);right:20px;color:#fff;font-size:28px;cursor:pointer;background:rgba(0,0,0,.7);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+
+/* ══════════════════════════════════════
+   TABLET — 640–1023px
+   Sidebar collapses to icons, content gains padding
+══════════════════════════════════════ */
+@media(min-width:640px) and (max-width:1023px){
+  #app{--nav-w:clamp(170px,22vw,220px);--nav-col:54px}
+  .screen{padding:clamp(16px,2.5vw,26px)}
+  .frow2{grid-template-columns:1fr 1fr}
+  .nx4{grid-template-columns:repeat(auto-fit,minmax(min(140px,45%),1fr))}
+  /* Auto-collapse on narrow tablet */
+}
+
+/* ══════════════════════════════════════
+   MOBILE — < 640px
+   Bottom tab bar, full-width content
+══════════════════════════════════════ */
+@media(max-width:639px){
+  html,body{height:100%;overflow:hidden}
+  
+  #app{
+    --hdr-h:clamp(48px,10vh,56px);
+    --bot-nav:clamp(56px,9vh,72px);
+  }
+
+  /* Header adjustments */
+  .hdr{
+    padding-top:env(safe-area-inset-top,0px);
+    height:calc(var(--hdr-h) + env(safe-area-inset-top,0px));
+  }
+  .hdr-toggle{display:none!important}
+  .hdr-screen-lbl{display:none}
+
+  /* Body stacks vertically */
+  .body{flex-direction:column}
+
+  /* Sidebar → bottom tab bar */
+  .nav{
+    order:2;
+    flex-direction:row;
+    width:100%!important;
+    height:calc(var(--bot-nav) + env(safe-area-inset-bottom,0px))!important;
+    padding:0 0 env(safe-area-inset-bottom,0px);
+    border-right:none;border-top:1px solid var(--bdr2);
+    overflow-x:auto;overflow-y:hidden;
+    gap:0;
+    background:rgba(0,0,0,.98);
+    align-items:stretch;border-radius:0;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav-sec{display:none!important}
+
+  /* Content area fills between header and tab bar */
+  .content{
+    order:1;
+    flex:1;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  /* Individual tab items */
+  .tab{
+    flex:0 0 clamp(56px,18vw,72px);
+    flex-direction:column;
+    gap:2px;
+    padding:clamp(6px,1.5vh,10px) 4px;
+    justify-content:center;align-items:center;
+    border-radius:0;border-left:none;
+    border-top:2px solid transparent;
+    border-bottom:none;
+    min-height:0;
+  }
+  .tab.on{
+    background:transparent;
+    border-left-color:transparent;
+    border-top-color:var(--gold);
+    border-radius:0;
+  }
+  .tab:active{background:rgba(201,168,76,.08)!important}
+
+  .ti{font-size:clamp(18px,5vw,22px);width:auto}
+  .tl{
+    font-size:clamp(7px,2vw,9px)!important;
+    font-weight:700;letter-spacing:.3px;
+    text-transform:uppercase;
+    opacity:1!important;
+    width:auto!important;max-width:none!important;
+    overflow:visible!important;
+    color:var(--muted);
+  }
+  .tab.on .tl{color:var(--gold)}
+
+  /* Notif dot on mobile */
+  .notif-dot{top:4px;right:6px;width:6px;height:6px}
+
+  /* No tooltips on mobile */
+  .tab::after{display:none!important}
+
+  /* Screen padding for mobile */
+  .screen{
+    padding:clamp(12px,4vw,18px);
+    padding-bottom:clamp(20px,4vh,32px);
+  }
+
+  /* All frow2 to single column on small screens */
+  .frow2{grid-template-columns:1fr!important}
+
+  /* Grids */
+  .nx4{grid-template-columns:repeat(2,1fr)!important}
+  .nx2{grid-template-columns:1fr!important}
+  .nx3{grid-template-columns:1fr!important}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .partner-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* Modal full height on mobile */
+  #nxmsheet{
+    border-radius:clamp(18px,4vw,28px) clamp(18px,4vw,28px) 0 0;
+    padding:6px 18px max(env(safe-area-inset-bottom,0px) + 24px, 32px);
+    max-height:90dvh;
+  }
+
+  /* Toast repositioned on mobile */
+  .toast-wrap{
+    top:auto;
+    bottom:calc(var(--bot-nav) + env(safe-area-inset-bottom,0px) + 14px);
+    right:14px;left:14px;max-width:none;
+  }
+  .toast{text-align:center;font-size:13px}
+  @keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+}
+
+/* ══════════════════════════════════════
+   VERY SMALL PHONES — < 380px
+   Compact everything further
+══════════════════════════════════════ */
+@media(max-width:379px){
+  .tab{flex-basis:52px}
+  .tl{display:none}
+  .ti{font-size:20px}
+  .ptitle{font-size:24px}
+  .hero-name{font-size:22px}
+  .screen{padding:10px}
+}
+
+/* ══════════════════════════════════════
+   LARGE DESKTOP — ≥ 1280px
+   Two-column layout option for some screens
+══════════════════════════════════════ */
+@media(min-width:1280px){
+  #app{--nav-w:240px}
+  .screen{padding:36px 40px}
+  .nx4{grid-template-columns:repeat(5,1fr)}
+  .partner-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .social-grid{grid-template-columns:repeat(4,1fr)}
+  .frow2{grid-template-columns:1fr 1fr}
+}
+
+/* ══════════════════════════════════════
+   ULTRA WIDE — ≥ 1600px
+══════════════════════════════════════ */
+@media(min-width:1600px){
+  .screen{padding:40px 52px}
+  .nx4{grid-template-columns:repeat(6,1fr)}
+}
+
+/* ══════════════════════════════════════
+   TOUCH INTERACTION — remove hover flicker
+══════════════════════════════════════ */
+@media(hover:none){
+  .tab:hover:not(.on){background:transparent}
+  .tab:hover:not(.on) .tl{color:var(--muted)}
+  .ac:hover{background:var(--card)}
+  .kpi-card:hover{transform:none}
+  .rcard:hover{background:var(--card)}
+  .ecard:hover{background:var(--card)}
+  .lcard:hover{opacity:1}
+  .pgcard:hover{transform:none}
+}
+
+/* ══════════════════════════════════════
+   SCROLL — always visible on desktop
+══════════════════════════════════════ */
+.content::-webkit-scrollbar{width:5px}
+.content::-webkit-scrollbar-track{background:transparent}
+.content::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:4px}
+.content::-webkit-scrollbar-thumb:hover{background:var(--faint)}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="hdr-left">
+      <button class="hdr-toggle" id="nav-toggle" onclick="nxToggleNav()" title="Toggle sidebar">☰</button>
+      <div class="hdr-logo">
+        <div class="hdr-dot"></div>
+        <div class="hdr-name">NEXRU</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="hdr-screen-lbl" id="hdr-screen">Home</span>
+      <span class="hdr-badge">Field App</span>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <nav class="nav" id="sidebar">
+      <div class="nav-sec">Workspace</div>
+      <div class="tab on" data-label="Home"          id="t-home"      onclick="nxgo('home',this)">     <div class="ti">🏠</div><div class="tl">Home</div></div>
+      <div class="tab"    data-label="Team"          id="t-ecosystem" onclick="nxgo('ecosystem',this)"><div class="ti">⚡</div><div class="tl">Team</div></div>
+      <div class="tab"    data-label="Events"        id="t-events"    onclick="nxgo('events',this)">   <div class="ti">🗓️</div><div class="tl">Events</div></div>
+      <div class="tab"    data-label="Leads"         id="t-leads"     onclick="nxgo('leads',this)">    <div class="ti">📇</div><div class="tl">Leads</div><div class="notif-dot"></div></div>
+      <div class="tab"    data-label="Lists"         id="t-lists"     onclick="nxgo('lists',this)">    <div class="ti">📁</div><div class="tl">Lists</div></div>
+      <div class="nav-sec">Tools</div>
+      <div class="tab"    data-label="Portals"       id="t-portals"   onclick="nxgo('portals',this)">  <div class="ti">⚙️</div><div class="tl">Portals</div></div>
+      <div class="tab"    data-label="Connect"       id="t-qr"        onclick="nxgo('qr',this)">       <div class="ti">📱</div><div class="tl">Connect</div></div>
+      <div class="tab"    data-label="Partners"      id="t-partners"  onclick="nxgo('partners',this)"> <div class="ti">⭐</div><div class="tl">Partners</div></div>
+      <div class="tab"    data-label="Subs"          id="t-subs"      onclick="nxgo('subs',this)">     <div class="ti">🔧</div><div class="tl">Subs</div></div>
+      <div class="nav-sec">Account</div>
+      <div class="tab"    data-label="Profile"       id="t-profile"   onclick="nxgo('profile',this)">  <div class="ti">👤</div><div class="tl">Profile</div></div>
+    </nav>
+
+    <!-- SCREENS -->
+    <div class="content" id="nxcontent">
+
+      <!-- ═══════ HOME ═══════ -->
+      <div class="screen on" id="s-home">
+        <div class="hero">
+          <div class="hero-lbl">Welcome Back</div>
+          <div class="hero-name">The NEXRU Team</div>
+          <div class="hero-loc">Fairfield County · CT · New England</div>
+          <div class="hero-stats">
+            <div class="hstat"><div class="hstat-v" id="sv-events">12</div><div class="hstat-l">Events '26</div><div class="hstat-controls"><div class="hstat-btn" onclick="nxAdjStat('events',-1)">−</div><div class="hstat-btn" onclick="nxAdjStat('events',1)">+</div></div></div>
+            <div class="hstat"><div class="hstat-v" id="sv-networks">5</div><div class="hstat-l">Networks</div><div class="hstat-controls"><div class="hstat-btn" onclick="nxAdjStat('networks',-1)">−</div><div class="hstat-btn" onclick="nxAdjStat('networks',1)">+</div></div></div>
+            <div class="hstat"><div class="hstat-v" id="sv-pipeline">∞</div><div class="hstat-l">Pipeline</div><div class="hstat-controls"><div class="hstat-btn" onclick="nxAdjStat('pipeline',-1)">−</div><div class="hstat-btn" onclick="nxAdjStat('pipeline',1)">+</div></div></div>
+          </div>
+        </div>
+        <div class="alert gold gap-sm" onclick="nxgo('events',document.getElementById('t-events'))">
+          <div class="alert-ico">📅</div>
+          <div style="flex:1"><div class="alert-ttl">Next Event — Multi-Chamber at MoCA</div><div class="alert-sub">Norwalk · March 3 · Bring lead capture · Pitch the ecosystem</div></div>
+          <div class="alert-chev">›</div>
+        </div>
+        <div class="slbl">KPI Dashboard</div>
+        <div class="nx4 gap">
+          <div class="kpi-card"><div class="kpi-ico">🏗️</div><div class="kpi-v" id="kpi-projects" ondblclick="nxEditKpi('projects',this)">142</div><div class="kpi-l">Projects Done</div></div>
+          <div class="kpi-card"><div class="kpi-ico">👥</div><div class="kpi-v" id="kpi-clients" ondblclick="nxEditKpi('clients',this)">28</div><div class="kpi-l">Active Clients</div></div>
+          <div class="kpi-card"><div class="kpi-ico">💰</div><div class="kpi-v" id="kpi-revenue" ondblclick="nxEditKpi('revenue',this)">$1.24M</div><div class="kpi-l">Revenue YTD</div></div>
+          <div class="kpi-card"><div class="kpi-ico">📇</div><div class="kpi-v" id="kpi-leads-count" ondblclick="nxEditKpi('leads-count',this)">12</div><div class="kpi-l">Leads / Month</div></div>
+          <div class="kpi-card"><div class="kpi-ico">⭐</div><div class="kpi-v" id="kpi-rating" ondblclick="nxEditKpi('rating',this)">4.9</div><div class="kpi-l">Rating Avg</div></div>
+        </div>
+        <div class="slbl">Quick Actions</div>
+        <div class="nx4 gap">
+          <div class="ac hl" onclick="nxgo('leads',document.getElementById('t-leads'))"><span class="ac-ico">📇</span><div class="ac-lbl">Capture Lead</div><div class="ac-sub">Add contact now</div></div>
+          <div class="ac" onclick="nxgo('ecosystem',document.getElementById('t-ecosystem'))"><span class="ac-ico">👨‍👩‍👦</span><div class="ac-lbl">Team Roles</div><div class="ac-sub">Team & operations</div></div>
+          <div class="ac" onclick="nxgo('events',document.getElementById('t-events'))"><span class="ac-ico">🗓️</span><div class="ac-lbl">Event Plan</div><div class="ac-sub">2026 calendar</div></div>
+          <div class="ac" onclick="nxgo('qr',document.getElementById('t-qr'))"><span class="ac-ico">📱</span><div class="ac-lbl">Share Info</div><div class="ac-sub">Quick Connect QR</div></div>
+        </div>
+        <div class="slbl">Show in the Field</div>
+        <div class="lcard" onclick="window.open('https://nexrugroup.com/products/nexru-group-2026-asset-light-management-portfolio','_blank')"><div class="lcard-ico">🌐</div><div><div class="lcard-lbl">Live Portfolio Page</div><div class="lcard-url">nexrugroup.com → Portfolio</div></div><div class="lcard-chev">›</div></div>
+        <div class="lcard gap" onclick="window.open('https://nexrugroup.com','_blank')"><div class="lcard-ico">🏢</div><div><div class="lcard-lbl">Main Website</div><div class="lcard-url">nexrugroup.com</div></div><div class="lcard-chev">›</div></div>
+        <div class="slbl">Recent Activity</div>
+        <div class="feed">
+          <div class="frow"><div class="fdot-col"><div class="fdot" style="background:var(--gold)"></div><div class="fline"></div></div><div><div class="ftxt"><strong>CTPOA Event attended</strong> — 3 landlord contacts made</div><div class="ftime">Last week</div></div></div>
+          <div class="frow"><div class="fdot-col"><div class="fdot" style="background:var(--blu)"></div><div class="fline"></div></div><div><div class="ftxt"><strong>NAHREP registered</strong> — April 8 event confirmed</div><div class="ftime">This week</div></div></div>
+          <div class="frow"><div class="fdot-col"><div class="fdot" style="background:var(--grn)"></div><div class="fline"></div></div><div><div class="ftxt"><strong>Real estate exam</strong> scheduled for next month</div><div class="ftime">Upcoming</div></div></div>
+          <div class="frow"><div class="fdot-col"><div class="fdot" style="background:var(--pur)"></div></div><div><div class="ftxt"><strong>Partner Ecosystem</strong> — 100+ sponsors onboarded</div><div class="ftime">This week</div></div></div>
+        </div>
+      </div>
+
+      <!-- ═══════ TEAM ═══════ -->
+      <div class="screen" id="s-ecosystem">
+        <div class="peyebrow">NEXRU Group LLC</div>
+        <div class="ptitle">Team Ecosystem & Operations Plan</div>
+        <div class="psub">Every role, every revenue stream, one Team operation</div>
+        <div class="slbl">The Team</div>
+        <div class="nxcol gap">
+          <div class="rcard rc-g" onclick="nxmodal('daniels')"><div class="rava av-g">👔</div><div class="rinfo"><div class="rname">Daniels Calderon</div><div class="rpos">Co-Founder · Field Operations · Business Dev</div><div class="rtags"><span class="tag tg">In the Field</span><span class="tag tg">Real Estate Exam</span><span class="tag tb">Networking</span></div></div><div class="rchev">›</div></div>
+          <div class="rcard rc-b" onclick="nxmodal('mom')"><div class="rava av-b">👩‍💼</div><div class="rinfo"><div class="rname">Marta Meregildo</div><div class="rpos">Co-Founder · HBRA Member · Operations</div><div class="rtags"><span class="tag tb">HBRA</span><span class="tag tgr">Admin</span><span class="tag tg">Women in Construction</span></div></div><div class="rchev">›</div></div>
+          <div class="rcard rc-gr" onclick="nxmodal('brother')"><div class="rava av-gr">👷</div><div class="rinfo"><div class="rname">Samuel Meregildo</div><div class="rpos">Operations & Logistics Lead · Site Supervisor</div><div class="rtags"><span class="tag tgr">Field Ops</span><span class="tag tb">Sub Management</span></div></div><div class="rchev">›</div></div>
+          <div class="rcard rc-r" onclick="nxmodal('subs')"><div class="rava av-r">🔧</div><div class="rinfo"><div class="rname">Vetted Subcontractors</div><div class="rpos">HBRA · BBB · CTPOA Vendor Network</div><div class="rtags"><span class="tag tg">BBB Vetted</span><span class="tag tb">HBRA Members</span></div></div><div class="rchev">›</div></div>
+        </div>
+        <div class="slbl">The Operation Plan</div>
+        <div class="plan"><div class="phd"><div class="pnum">1</div><div class="pttl">Daniels Calderon — In the Field at Every Event</div></div><div class="pbody">You attend every networking event with this app on your phone. At every event you introduce NEXRU, show the portfolio page, capture leads on the spot. Real estate license incoming means you become a one-stop-shop.</div><div class="ptags"><span class="tag tg">CBNA Wednesdays</span><span class="tag tb">NAHREP Apr 8</span><span class="tag tgr">HBRA Mar 4</span></div></div>
+        <div class="plan"><div class="phd"><div class="pnum">2</div><div class="pttl">Marta Meregildo — HBRA + Women's Network = Sub Pipeline</div></div><div class="pbody">Her HBRA membership gives NEXRU instant credibility and direct access to 450+ vetted subs in Fairfield County. Her women-in-construction network opens doors to DEI contracts.</div><div class="ptags"><span class="tag tb">HBRA Member</span><span class="tag tg">Women in Construction</span></div></div>
+        <div class="plan"><div class="phd"><div class="pnum">3</div><div class="pttl">Samuel Meregildo — Site Operations & Sub Management</div></div><div class="pbody">Runs the field so Daniels can stay at the networking level. Manages subs daily, uploads progress photos to the client portal, ensures every job hits timeline and quality standards.</div><div class="ptags"><span class="tag tgr">Daily Logs</span><span class="tag tgr">Photo Uploads</span><span class="tag tb">Sub Coordination</span></div></div>
+        <div class="plan"><div class="phd"><div class="pnum">4</div><div class="pttl">NEXRU Association — The Membership Model</div></div><div class="pbody">Vetted subcontractors pay a membership fee to join the NEXRU network. They get: better material rates, access to job pipeline, contractor portal login, and the NEXRU badge.</div><div class="ptags"><span class="tag tg">Group Buying Power</span><span class="tag tp">Job Pipeline</span><span class="tag tb">Portal Access</span></div></div>
+        <div class="plan"><div class="phd"><div class="pnum">5</div><div class="pttl">Real Estate License = Full Cycle Control</div></div><div class="pbody">Once licensed, Daniels can legally earn commission on every property transaction. Find distressed property → NEXRU renovates it → list it or manage it.</div><div class="ptags"><span class="tag tg">Commission + Construction</span><span class="tag tb">MLS Access</span></div></div>
+        <div class="plan"><div class="phd"><div class="pnum">6</div><div class="pttl">Insurance Claims — Public Adjuster Track</div></div><div class="pbody">With a CT Public Adjuster license, NEXRU can negotiate insurance claims for property owners, earn 10–15% of every settlement, AND do the repair work.</div><div class="ptags"><span class="tag tg">10–15% Per Claim</span><span class="tag tr">+ Repair Contract</span></div></div>
+      </div>
+
+      <!-- ═══════ EVENTS ═══════ -->
+      <div class="screen" id="s-events">
+        <div class="peyebrow">2026 Calendar</div>
+        <div class="ptitle">Events</div>
+        <div class="psub">Every event, every goal, every target conversation</div>
+        <div class="slbl">March — Action Month</div>
+        <div class="ecard now" onclick="nxmodal('cbna')"><div class="edbox ed-g"><div class="emo">MAR</div><div class="edy">3</div></div><div class="einfo"><div class="ename">Multi-Chamber Event @ MoCA / CT Contemporary Art</div><div class="eloc">📍 Norwalk, CT</div><div class="egoal">🎯 Show app, pitch NEXRU, collect 10 cards minimum</div><div class="etags"><span class="tag tg">TOMORROW</span><span class="tag tb">Business Dev</span></div></div></div>
+        <div class="ecard" onclick="nxmodal('hbra')"><div class="edbox ed-b"><div class="emo">MAR</div><div class="edy">4</div></div><div class="einfo"><div class="ename">HBRA Fairfield County — General Membership Meeting</div><div class="eloc">📍 Fairfield County</div><div class="egoal">🎯 Recruit vetted subs, collect licenses + insurance info</div><div class="etags"><span class="tag tb">HBRA Member</span><span class="tag tgr">Sub Recruiting</span></div></div></div>
+        <div class="ecard dim"><div class="edbox ed-b"><div class="emo">MAR</div><div class="edy">6–8</div></div><div class="einfo"><div class="ename">CT Home & Remodeling Show</div><div class="eloc">📍 Hartford Convention Center</div><div class="egoal">🎯 Consumer lead capture — QR code to nexrugroup.com</div><div class="etags"><span class="tag tp">Consumer Leads</span></div></div></div>
+        <div class="ecard dim gap"><div class="edbox ed-m"><div class="emo">MAR</div><div class="edy">26–28</div></div><div class="einfo"><div class="ename">JLC Live Residential Construction Show</div><div class="eloc">📍 Providence, RI Convention Center</div><div class="egoal">🎯 Learn, not sell — estimating, project mgmt, referral partners</div><div class="etags"><span class="tag tgr">Education</span></div></div></div>
+        <div class="slbl">April & Beyond</div>
+        <div class="ecard dim"><div class="edbox ed-gr"><div class="emo">APR</div><div class="edy">8</div></div><div class="einfo"><div class="ename">NAHREP Fairfield County Event</div><div class="eloc">📍 Fairfield County, CT</div><div class="egoal">🎯 Agent referral partnerships</div><div class="etags"><span class="tag tg">Registered ✓</span><span class="tag tb">Agent Network</span></div></div></div>
+        <div class="ecard dim"><div class="edbox ed-m"><div class="emo">APR</div><div class="edy">TBD</div></div><div class="einfo"><div class="ename">Real Estate License EXAM</div><div class="eloc">📍 Connecticut</div><div class="egoal">🎯 Pass this and the entire ecosystem multiplies 10x</div><div class="etags"><span class="tag tg">CRITICAL MILESTONE</span></div></div></div>
+        <div class="ecard dim gap"><div class="edbox ed-m"><div class="emo">SPR</div><div class="edy">26</div></div><div class="einfo"><div class="ename">Step Inside Builder Home Tour — HBRA</div><div class="eloc">📍 Fairfield County</div><div class="egoal">🎯 Submit a completed NEXRU project for the tour</div><div class="etags"><span class="tag tp">Showcase Work</span></div></div></div>
+        <div class="slbl">CBNA Wednesday Prep</div>
+        <div class="prep"><div class="prep-ttl">Exactly What to Show Wednesday</div>
+          <div class="prow"><div class="pno">1.</div><div class="ptxt">Open this app → tap <strong style="color:var(--wht)">Team</strong> tab → show the ecosystem</div></div>
+          <div class="prow"><div class="pno">2.</div><div class="ptxt">Open portfolio: <strong style="color:var(--gold)">nexrugroup.com → Portfolio</strong></div></div>
+          <div class="prow"><div class="pno">3.</div><div class="ptxt">Show the Client Portal — live project tracking, photo logs, budget dashboard</div></div>
+          <div class="prow"><div class="pno">4.</div><div class="ptxt">Say: <em style="color:var(--off)">"We're building a contractor association — vetted subs get better rates and a job pipeline."</em></div></div>
+          <div class="prow"><div class="pno">5.</div><div class="ptxt">Before leaving each conversation → tap <strong style="color:var(--wht)">Leads</strong> → save their info on the spot</div></div>
+        </div>
+      </div>
+
+      <!-- ═══════ LEADS ═══════ -->
+      <div class="screen" id="s-leads">
+        <div class="peyebrow">In the Field</div>
+        <div class="ptitle">Capture a Lead</div>
+        <div class="psub">Add new contacts instantly — no pen, no paper</div>
+        <div class="fcard gap">
+          <div class="frow2">
+            <div class="field"><label class="flbl">First Name</label><input type="text" class="fin" placeholder="John" id="lf-fn"></div>
+            <div class="field"><label class="flbl">Last Name</label><input type="text" class="fin" placeholder="Smith" id="lf-ln"></div>
+          </div>
+          <div class="field"><label class="flbl">Company / Organization</label><input type="text" class="fin" placeholder="ABC Construction" id="lf-co"></div>
+          <div class="frow2">
+            <div class="field"><label class="flbl">Phone</label><input type="tel" class="fin" placeholder="(203) 555-0000" id="lf-ph"></div>
+            <div class="field"><label class="flbl">Email</label><input type="email" class="fin" placeholder="john@company.com" id="lf-em"></div>
+          </div>
+          <div class="field"><label class="flbl">Contact Type</label>
+            <select class="fsel" id="lf-ty">
+              <option value="">Select type...</option>
+              <option>Homeowner — Renovation Interest</option><option>Real Estate Agent / Broker</option>
+              <option>Property Investor / Developer</option><option>Subcontractor / Trade Partner</option>
+              <option>Landlord / Property Manager</option><option>Insurance Agent / Adjuster</option>
+              <option>Architect / Designer</option><option>Business Owner / Referral Partner</option>
+              <option>Lender / Mortgage Broker</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label class="flbl">Lead Stage</label>
+            <select class="fsel" id="lf-stage">
+              <option value="new">New</option><option value="contacted">Contacted</option>
+              <option value="qualified">Qualified</option><option value="proposal_sent">Proposal Sent</option>
+              <option value="negotiating">Negotiating</option><option value="won">Won ✓</option><option value="lost">Lost</option>
+            </select>
+          </div>
+          <div class="field"><label class="flbl">Where We Met</label>
+            <select class="fsel" id="lf-ev">
+              <option value="">Select event...</option>
+              <option>CBNA — Wednesday Networking</option><option>HBRA — General Membership Meeting</option>
+              <option>Multi-Chamber at MoCA / Norwalk</option><option>CT Home & Remodeling Show</option>
+              <option>NAHREP Fairfield County</option><option>CTPOA Event</option>
+              <option>Direct Referral</option><option>Other</option>
+            </select>
+          </div>
+          <div class="frow2">
+            <div class="field"><label class="flbl">Est. Value ($)</label><input type="text" class="fin" placeholder="25000" id="lf-val"></div>
+            <div class="field"><label class="flbl">Follow Up Date</label><input type="date" class="fin" id="lf-fup"></div>
+          </div>
+          <div class="field"><label class="flbl">Project / Notes</label><textarea class="fta" placeholder="What are they looking for? Project type, timeline, budget range..." id="lf-no"></textarea></div>
+          <button class="fbtn" onclick="nxSaveLead()">💾 &nbsp;Save Lead</button>
+          <button class="fbtn-g" onclick="nxClearLead()">Clear Form</button>
+        </div>
+        <div class="slbl" style="margin-top:clamp(20px,3vw,36px)">
+          Saved Leads
+          <span id="lead-pipeline-summary" style="font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none;margin-left:8px"></span>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+          <button class="pf-btn on" id="lf-all"  onclick="nxFilterLeads('all',this)">All</button>
+          <button class="pf-btn"    id="lf-new"   onclick="nxFilterLeads('new',this)">New</button>
+          <button class="pf-btn"    id="lf-hot"   onclick="nxFilterLeads('qualified',this)">Qualified</button>
+          <button class="pf-btn"    id="lf-won"   onclick="nxFilterLeads('won',this)">Won ✓</button>
+          <button class="pf-btn"    id="lf-lost"  onclick="nxFilterLeads('lost',this)">Lost</button>
+        </div>
+        <div id="nxleads">
+          <div class="ldc"><div class="ldav" style="background:var(--bld)">👤</div><div style="flex:1;min-width:0"><div class="ldnm">Robert Chen</div><div class="ldmt">Property Investor · CTPOA Event</div><div class="ldno">Interested in turnkey flip packages</div></div><div class="ldbdg" style="background:var(--bld);color:var(--blu)">New</div></div>
+          <div class="ldc"><div class="ldav" style="background:var(--gd)">🏠</div><div style="flex:1;min-width:0"><div class="ldnm">Maria Santos</div><div class="ldmt">Real Estate Agent · NAHREP</div><div class="ldno">Needs contractor partner for buyer referrals</div></div><div class="ldbdg" style="background:var(--gd);color:var(--gold)">Hot</div></div>
+        </div>
+      </div>
+
+      <!-- ═══════ LISTS ═══════ -->
+      <div class="screen" id="s-lists">
+        <div class="peyebrow">Field Operations</div>
+        <div class="ptitle">Lists & Files</div>
+        <div class="psub">Checklists, docs, and photos at your fingertips</div>
+        <div class="subtabs">
+          <div class="subtab on" id="sub-lists" onclick="nxSubTab('lists')">✅ Checklists</div>
+          <div class="subtab" id="sub-uploads" onclick="nxSubTab('uploads')">📸 Photos & Docs</div>
+        </div>
+        <div id="panel-lists">
+          <a href="https://calendly.com/nexrugroup-info/30min" target="_blank" style="display:block;text-decoration:none;margin-bottom:20px">
+            <div style="background:linear-gradient(145deg,#18180e,#0e0e14);border:.5px solid var(--gb);border-radius:22px;padding:24px;position:relative;overflow:hidden">
+              <div style="position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,var(--gold),var(--gold2) 60%,transparent)"></div>
+              <div style="display:flex;align-items:center;gap:16px">
+                <div style="width:60px;height:60px;border-radius:16px;background:var(--gd);border:.5px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0">📅</div>
+                <div>
+                  <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Book a Meeting</div>
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--wht);margin-bottom:3px">Schedule a 30-Min Call</div>
+                  <div style="font-size:12px;color:var(--muted)">Connect with the NEXRU team — strategy, projects, partnerships</div>
+                </div>
+              </div>
+              <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
+                <span style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:6px;background:var(--gd);color:var(--gold);border:.5px solid var(--gb)">30 Min</span>
+                <span style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:6px;background:var(--bld);color:var(--blu)">Video or Phone</span>
+                <span style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:6px;background:var(--gnd);color:var(--grn)">Free</span>
+              </div>
+            </div>
+          </a>
+          <div style="display:flex;gap:10px;margin-bottom:14px">
+            <input type="text" class="lt-inp" placeholder="New list name..." id="new-list-name">
+            <select class="fsel" id="new-list-cat" style="width:auto;flex-shrink:0;font-size:13px;padding:10px 36px 10px 12px">
+              <option value="General">General</option><option value="Event Prep">Event Prep</option>
+              <option value="Job Site">Job Site</option><option value="Weekly Goals">Weekly Goals</option>
+            </select>
+            <button class="fbtn-sm" onclick="nxCreateList()">Create</button>
+          </div>
+          <div id="lists-container"></div>
+        </div>
+        <div id="panel-uploads" style="display:none">
+          <div class="upload-zone" onclick="document.getElementById('uz-input').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="nxHandleDrop(event)">
+            <input type="file" id="uz-input" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" onchange="nxHandleFiles(this.files)" style="display:none">
+            <span class="uz-ico">📤</span>
+            <div class="uz-ttl">Upload Photos & Documents</div>
+            <div class="uz-sub">Tap to browse · Drag & drop · Images, PDFs, Docs</div>
+          </div>
+          <div class="img-grid" id="nx-img-grid"></div>
+          <div id="nx-file-list"></div>
+          <div id="no-uploads" style="text-align:center;padding:40px 20px;color:var(--muted);font-size:14px">No uploads yet</div>
+        </div>
+      </div>
+
+      <!-- ═══════ PORTALS ═══════ -->
+      <div class="screen" id="s-portals">
+        <div class="peyebrow">NEXRU Systems</div>
+        <div class="ptitle">Portals, MLS & Association</div>
+        <div class="psub">Your full technology stack</div>
+        <div class="mcard">
+          <div class="mc-l">NEXRU Contractor Association</div>
+          <div class="mc-n">NEXRU Partner Network</div>
+          <div class="mc-r">Fairfield County · CT · New England</div>
+          <div class="mcbdgs"><span class="mcb mcb-g">BBB Vetted</span><span class="mcb mcb-gr">HBRA Affiliated</span><span class="mcb mcb-b">CTPOA Vendor</span><span class="mcb mcb-g">Group Rates</span><span class="mcb mcb-gr">CBNA Member</span></div>
+        </div>
+        <div class="slbl">NEXRU Portals</div>
+        <div class="nx4 gap">
+          <div class="pcrd pc-g" onclick="window.open('https://nexrugroup.com/products/nexru-group-2026-asset-light-management-portfolio','_blank')"><span class="pcico">👤</span><div class="pcnm">Client Portal</div><div class="pcdsc">Project timeline, photos, documents, budget</div></div>
+          <div class="pcrd pc-b" onclick="nxtoast('Contractor portal — built and ready to deploy','blue')"><span class="pcico">🔧</span><div class="pcnm">Contractor Portal</div><div class="pcdsc">Work orders, daily logs, invoices, photos</div></div>
+          <div class="pcrd pc-gr" onclick="nxtoast('MLS activates with your real estate license','gold')"><span class="pcico">🏘️</span><div class="pcnm">MLS Access</div><div class="pcdsc">Live listings, distressed, off-market</div></div>
+          <div class="pcrd pc-p" onclick="nxtoast('3D rendering portal — coming Q2 2026','blue')"><span class="pcico">🏗️</span><div class="pcnm">3D Design Portal</div><div class="pcdsc">Renders, virtual showroom, approvals</div></div>
+          <div class="pcrd pcwide pc-g" style="grid-column:1/-1" onclick="nxtoast('Association portal launching with membership drive','gold')"><span class="pcico">🤝</span><div style="flex:1"><div class="pcnm">Association Member Portal</div><div class="pcdsc">Subs pay membership, get job pipeline + group buying rates</div></div><span style="color:var(--faint);font-size:20px">›</span></div>
+        </div>
+        <div class="slbl">Association Benefits</div>
+        <div class="gap">
+          <div class="brow"><span class="bico">💰</span><div><div class="bttl">Group Material Rates</div><div class="bdsc">Better pricing on lumber, fixtures, supplies through collective buying</div></div></div>
+          <div class="brow"><span class="bico">📲</span><div><div class="bttl">Contractor Portal Login</div><div class="bdsc">Work orders, daily logs, photo uploads, invoices</div></div></div>
+          <div class="brow"><span class="bico">🏆</span><div><div class="bttl">NEXRU Verified Badge</div><div class="bdsc">Use the NEXRU seal on your own marketing materials</div></div></div>
+          <div class="brow"><span class="bico">🔁</span><div><div class="bttl">Repeat Job Pipeline</div><div class="bdsc">First call for every NEXRU project in your trade</div></div></div>
+        </div>
+        <div class="slbl">Active Memberships & Networks</div>
+        <div class="pipc"><div class="piphd"><span class="piorg">HBRA of Fairfield County</span><span class="pipb pb-m">Member ✓</span></div><div class="pipdsc">450+ builders, subs, architects. Triple membership — local, state, national.</div><div class="pipval">Sub pipeline + credibility</div></div>
+        <div class="pipc"><div class="piphd"><span class="piorg">CTPOA</span><span class="pipb pb-at">Attended ✓</span></div><div class="pipdsc">CT landlord community. Apply as NEXRU Vendor Affiliate.</div><div class="pipval">Landlord renovation clients</div></div>
+        <div class="pipc"><div class="piphd"><span class="piorg">NAHREP Fairfield County</span><span class="pipb pb-a">Registered ✓</span></div><div class="pipdsc">Hispanic real estate community. April 8 event.</div><div class="pipval">Agent referral network</div></div>
+        <div class="pipc"><div class="piphd"><span class="piorg">CBNA — CT Business Network</span><span class="pipb pb-t">This Wednesday</span></div><div class="pipdsc">CT entrepreneurs and business owners. Show this app here.</div><div class="pipval">Investors + referral partners</div></div>
+        <div class="pipc"><div class="piphd"><span class="piorg">BBB — Better Business Bureau</span><span class="pipb pb-m">Accredited ✓</span></div><div class="pipdsc">Trust layer for NEXRU.</div><div class="pipval">Client trust + credibility</div></div>
+      </div>
+
+      <!-- ═══════ CONNECT / QR ═══════ -->
+      <div class="screen" id="s-qr">
+        <div class="peyebrow">Instant Networking</div>
+        <div class="ptitle">Connect</div>
+        <div class="psub">Share your contact info in one tap — no paper needed</div>
+        <div class="connect-hero">
+          <div class="connect-av">👔</div>
+          <div class="connect-name">Daniels Calderon</div>
+          <div class="connect-title">Co-Founder · NEXRU Group LLC · Fairfield County, CT</div>
+          <div class="connect-info">
+            <div class="ci-row"><div class="ci-ico">📞</div><div class="ci-val">(475) 988-6370</div></div>
+            <div class="ci-row"><div class="ci-ico">✉️</div><div class="ci-val">info@nexrugroup.com</div></div>
+            <div class="ci-row"><div class="ci-ico">🌐</div><div class="ci-val">nexrugroup.com</div></div>
+            <div class="ci-row"><div class="ci-ico">📍</div><div class="ci-val">Fairfield County · CT · New England</div></div>
+          </div>
+          <a href="https://nexrugroup.com" target="_blank" class="connect-cta">🔗 &nbsp;Open Digital Business Card</a>
+        </div>
+        <div class="slbl">Quick Share Links</div>
+        <div class="lcard" onclick="window.open('https://nexrugroup.com','_blank')"><div class="lcard-ico">🏢</div><div><div class="lcard-lbl">Main Website</div><div class="lcard-url">nexrugroup.com</div></div><div class="lcard-chev">›</div></div>
+        <div class="lcard" onclick="window.open('https://nexrugroup.com/products/nexru-group-2026-asset-light-management-portfolio','_blank')"><div class="lcard-ico">📂</div><div><div class="lcard-lbl">Live Portfolio</div><div class="lcard-url">nexrugroup.com → Portfolio</div></div><div class="lcard-chev">›</div></div>
+        <div class="lcard gap" onclick="nxtoast('Partner Ecosystem link copied!','gold')"><div class="lcard-ico">⭐</div><div><div class="lcard-lbl">Partner Ecosystem</div><div class="lcard-url">Share sponsor directory</div></div><div class="lcard-chev">›</div></div>
+        <div class="slbl">Upload Site Photos to Share</div>
+        <div class="upload-zone" onclick="document.getElementById('qr-file-input').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="nxHandleDropQr(event)">
+          <input type="file" id="qr-file-input" multiple accept="image/*,.pdf" onchange="nxHandleFilesQr(this.files)" style="display:none">
+          <span class="uz-ico">📸</span>
+          <div class="uz-ttl">Add Job Site Photos</div>
+          <div class="uz-sub">Show your work in the field — tap to upload</div>
+        </div>
+        <div class="img-grid" id="qr-img-grid"></div>
+      </div>
+
+      <!-- ═══════ PARTNERS ═══════ -->
+      <div class="screen" id="s-partners">
+        <div class="peyebrow">Exclusive Sponsor Directory</div>
+        <div class="ptitle">Partner Ecosystem</div>
+        <div class="psub">Our vetted local network — trusted partners, mutual referrals</div>
+        <div class="pgrd-filter" id="partner-filters">
+          <div class="pf-btn on" onclick="nxFilterPartners('all',this)">All</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Real Estate',this)">🏘️ Real Estate</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Finance',this)">🏦 Finance</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Insurance',this)">🛡️ Insurance</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Legal',this)">⚖️ Legal</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Architecture',this)">📐 Design</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Materials',this)">🪵 Materials</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Technology',this)">💻 Tech</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Marketing',this)">📣 Marketing</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Trades',this)">🔧 Trades</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Property Mgmt',this)">🏠 Prop Mgmt</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Environmental',this)">🌿 Green</div>
+          <div class="pf-btn" onclick="nxFilterPartners('Accounting',this)">📊 Accounting</div>
+        </div>
+        <div class="partner-grid" id="partner-grid"></div>
+        <div class="legal-notice">
+          <div class="legal-lbl">⚖️ Legal Transparency Notice</div>
+          <div class="legal-txt">The businesses listed in this Partner Ecosystem are independent third-party providers. NEXRU Group LLC may receive referral compensation for introductions made through this directory. All partnerships are disclosed in accordance with applicable Connecticut and federal regulations.</div>
+        </div>
+      </div>
+
+      <!-- ═══════ SUBS ═══════ -->
+      <div class="screen" id="s-subs">
+        <div class="peyebrow">NEXRU Sub Network</div>
+        <div class="ptitle">Sub Client Portal</div>
+        <div class="psub">Sub profiles, client history, and work performance records</div>
+        <div class="subtabs gap-sm">
+          <div class="subtab on" id="sst-profiles" onclick="nxSubsTab('profiles')">👤 Sub Profiles</div>
+          <div class="subtab" id="sst-history" onclick="nxSubsTab('history')">📋 All Work</div>
+          <div class="subtab" id="sst-add" onclick="nxSubsTab('add')">➕ Add Sub</div>
+        </div>
+        <div id="subs-panel-profiles">
+          <input class="sub-search" placeholder="🔍  Search by name or trade..." id="sub-search-inp" oninput="nxFilterSubs(this.value)">
+          <div id="subs-profile-list"></div>
+        </div>
+        <div id="subs-panel-history" style="display:none">
+          <div class="slbl">All Completed & Active Work</div>
+          <div id="subs-all-history"></div>
+        </div>
+        <div id="subs-panel-add" style="display:none">
+          <div class="fcard">
+            <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--grn);margin-bottom:14px">Register New Sub</div>
+            <div class="frow2">
+              <div class="field"><label class="flbl">First Name</label><input type="text" class="fin" placeholder="Miguel" id="ns-fn"></div>
+              <div class="field"><label class="flbl">Last Name</label><input type="text" class="fin" placeholder="Torres" id="ns-ln"></div>
+            </div>
+            <div class="field"><label class="flbl">Trade / Specialty</label>
+              <select class="fsel" id="ns-trade">
+                <option value="">Select trade...</option>
+                <option>Electrician</option><option>Plumber</option><option>HVAC Technician</option>
+                <option>Roofer</option><option>Carpenter / Millwork</option><option>Tile Setter</option>
+                <option>Flooring Installer</option><option>Painter</option><option>Mason / Concrete</option>
+                <option>Insulation</option><option>Drywall</option><option>Landscaping / Hardscape</option>
+                <option>Demo / Site Prep</option><option>General Labor</option><option>Other</option>
+              </select>
+            </div>
+            <div class="frow2">
+              <div class="field"><label class="flbl">Phone</label><input type="tel" class="fin" placeholder="(203) 555-0000" id="ns-ph"></div>
+              <div class="field"><label class="flbl">License #</label><input type="text" class="fin" placeholder="CT-E-12345" id="ns-lic"></div>
+            </div>
+            <div class="frow2">
+              <div class="field"><label class="flbl">Insurance Carrier</label><input type="text" class="fin" placeholder="Travelers" id="ns-ins"></div>
+              <div class="field"><label class="flbl">Rating (1–5)</label><input type="number" class="fin" placeholder="5" min="1" max="5" id="ns-rating"></div>
+            </div>
+            <div class="field"><label class="flbl">Notes</label><textarea class="fta" style="min-height:70px" placeholder="Quality rating, specialty, any notes..." id="ns-notes"></textarea></div>
+            <button class="fbtn" style="background:var(--grn);color:#000" onclick="nxAddSub()">✅ &nbsp;Register Sub</button>
+            <button class="fbtn-g" onclick="nxClearSubForm()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ PROFILE ═══════ -->
+      <div class="screen" id="s-profile">
+        <div class="peyebrow">Your Account</div>
+        <div class="ptitle">Profile & Settings</div>
+        <div class="psub">Manage your account and customize every screen</div>
+
+        <!-- Mode toggle -->
+        <div style="display:flex;gap:6px;margin-bottom:22px;background:var(--card);border-radius:14px;padding:4px">
+          <div class="subtab on" id="prmode-account" onclick="nxPrMode('account')" style="flex:1">👤 Account</div>
+          <div class="subtab" id="prmode-screens" onclick="nxPrMode('screens')" style="flex:1">🎛️ Screen Editor</div>
+        </div>
+
+        <!-- ── ACCOUNT MODE ── -->
+        <div id="pr-panel-account">
+          <div class="profile-section">
+            <div class="profile-section-ttl">Personal & Business Info</div>
+            <div class="frow2">
+              <div class="field"><label class="flbl">Display Name</label><input type="text" class="fin" value="Daniels Calderon" id="pr-name"></div>
+              <div class="field"><label class="flbl">Title</label><input type="text" class="fin" value="Co-Founder" id="pr-title"></div>
+            </div>
+            <div class="field"><label class="flbl">Company</label><input type="text" class="fin" value="NEXRU Group LLC" id="pr-company"></div>
+            <div class="field"><label class="flbl">Bio</label><textarea class="fta" id="pr-bio" style="min-height:80px">Building CT's premier design-build and property management ecosystem. Real estate license incoming — full cycle control: find it, renovate it, sell or manage it.</textarea></div>
+            <div class="frow2">
+              <div class="field"><label class="flbl">City</label><input type="text" class="fin" value="Norwalk" id="pr-city"></div>
+              <div class="field"><label class="flbl">State</label><input type="text" class="fin" value="CT" id="pr-state"></div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <div class="profile-section-ttl">Contact Info</div>
+            <div class="frow2">
+              <div class="field"><label class="flbl">Phone</label><input type="tel" class="fin" value="(475) 988-6370" id="pr-phone"></div>
+              <div class="field"><label class="flbl">Email</label><input type="email" class="fin" value="info@nexrugroup.com" id="pr-email"></div>
+            </div>
+            <div class="frow2">
+              <div class="field"><label class="flbl">Website</label><input type="url" class="fin" value="https://nexrugroup.com" id="pr-web"></div>
+              <div class="field"><label class="flbl">Calendly URL</label><input type="url" class="fin" value="https://calendly.com/nexrugroup-info/30min" id="pr-cal"></div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <div class="profile-section-ttl">Social Links</div>
+            <div class="social-grid">
+              <div class="social-row"><div class="social-ico">📸</div><input class="social-inp" placeholder="Instagram URL" id="pr-ig"></div>
+              <div class="social-row"><div class="social-ico">👍</div><input class="social-inp" placeholder="Facebook URL" id="pr-fb"></div>
+              <div class="social-row"><div class="social-ico">💼</div><input class="social-inp" placeholder="LinkedIn URL" id="pr-li"></div>
+              <div class="social-row"><div class="social-ico">▶️</div><input class="social-inp" placeholder="YouTube URL" id="pr-yt"></div>
+              <div class="social-row"><div class="social-ico">🎵</div><input class="social-inp" placeholder="TikTok URL" id="pr-tt"></div>
+              <div class="social-row"><div class="social-ico">🐦</div><input class="social-inp" placeholder="Twitter / X URL" id="pr-tw"></div>
+              <div class="social-row"><div class="social-ico">🏠</div><input class="social-inp" placeholder="Houzz URL" id="pr-hz"></div>
+              <div class="social-row"><div class="social-ico">🔨</div><input class="social-inp" placeholder="Angi URL" id="pr-an"></div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <div class="profile-section-ttl">Dashboard KPIs</div>
+            <div class="nx4">
+              <div class="field"><label class="flbl">Projects Completed</label><input type="text" class="fin" value="142" id="pr-kpi-proj"></div>
+              <div class="field"><label class="flbl">Active Clients</label><input type="text" class="fin" value="28" id="pr-kpi-clients"></div>
+              <div class="field"><label class="flbl">Revenue YTD</label><input type="text" class="fin" value="$1.24M" id="pr-kpi-rev"></div>
+              <div class="field"><label class="flbl">Rating Average</label><input type="text" class="fin" value="4.9" id="pr-kpi-rating"></div>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <div class="profile-section-ttl">App Theme & Customization</div>
+            <div class="frow2">
+              <div class="field"><label class="flbl">Color Theme</label>
+                <select class="fsel" id="pr-theme" onchange="nxApplyTheme(this.value)">
+                  <option value="nexru_dark">NEXRU Dark (Default)</option>
+                  <option value="midnight_blue">Midnight Blue</option>
+                  <option value="forest">Forest</option>
+                  <option value="ember">Ember</option>
+                  <option value="slate">Slate</option>
+                </select>
+              </div>
+              <div class="field"><label class="flbl">Accent Color</label><input type="color" class="fin" value="#c9a84c" id="pr-color" onchange="nxApplyAccent(this.value)" style="padding:8px;height:48px;cursor:pointer"></div>
+            </div>
+            <div class="frow2">
+              <div class="field"><label class="flbl">Heading Font</label>
+                <select class="fsel" id="pr-font-h">
+                  <option>Cormorant Garamond</option><option>Playfair Display</option><option>Merriweather</option>
+                </select>
+              </div>
+              <div class="field"><label class="flbl">Body Font</label>
+                <select class="fsel" id="pr-font-b">
+                  <option>DM Sans</option><option>Inter</option><option>Outfit</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button class="fbtn" onclick="nxSaveProfile()" style="max-width:360px">💾 &nbsp;Save Profile</button>
+        </div>
+
+        <!-- ── SCREEN EDITOR MODE ── -->
+        <div id="pr-panel-screens" style="display:none">
+          <!-- Screen picker -->
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:18px">
+            <button class="pf-btn on" id="scr-btn-home"       onclick="nxScrTab('home',this)">🏠 Home</button>
+            <button class="pf-btn"    id="scr-btn-team"       onclick="nxScrTab('team',this)">⚡ Team</button>
+            <button class="pf-btn"    id="scr-btn-events"     onclick="nxScrTab('events',this)">🗓️ Events</button>
+            <button class="pf-btn"    id="scr-btn-leads"      onclick="nxScrTab('leads',this)">📇 Leads</button>
+            <button class="pf-btn"    id="scr-btn-lists"      onclick="nxScrTab('lists',this)">📁 Lists</button>
+            <button class="pf-btn"    id="scr-btn-portals"    onclick="nxScrTab('portals',this)">⚙️ Portals</button>
+            <button class="pf-btn"    id="scr-btn-connect"    onclick="nxScrTab('connect',this)">📱 Connect</button>
+            <button class="pf-btn"    id="scr-btn-partners"   onclick="nxScrTab('partners',this)">⭐ Partners</button>
+            <button class="pf-btn"    id="scr-btn-subs"       onclick="nxScrTab('subs',this)">🔧 Subs</button>
+          </div>
+
+          <!-- ▸ HOME EDITOR -->
+          <div id="scr-panel-home">
+            <div class="profile-section">
+              <div class="profile-section-ttl">🏠 Home Screen — Hero Block</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Business Name</label><input type="text" class="fin" id="cx-home-name" value="The NEXRU Team"></div>
+                <div class="field"><label class="flbl">Location Text</label><input type="text" class="fin" id="cx-home-loc" value="Fairfield County · CT · New England"></div>
+              </div>
+              <div class="field"><label class="flbl">Welcome Label</label><input type="text" class="fin" id="cx-home-eyebrow" value="Welcome Back"></div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Hero Stats (3 counters)</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+                <div class="field"><label class="flbl">Stat 1 Label</label><input type="text" class="fin" id="cx-hs1-lbl" value="Events '26"></div>
+                <div class="field"><label class="flbl">Stat 2 Label</label><input type="text" class="fin" id="cx-hs2-lbl" value="Networks"></div>
+                <div class="field"><label class="flbl">Stat 3 Label</label><input type="text" class="fin" id="cx-hs3-lbl" value="Pipeline"></div>
+              </div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Alert Banner (top of home)</div>
+              <div class="field"><label class="flbl">Alert Title</label><input type="text" class="fin" id="cx-alert-ttl" value="Next Event — Multi-Chamber at MoCA"></div>
+              <div class="field"><label class="flbl">Alert Subtitle</label><input type="text" class="fin" id="cx-alert-sub" value="Norwalk · March 3 · Bring lead capture · Pitch the ecosystem"></div>
+              <div class="field"><label class="flbl">Navigates to screen</label>
+                <select class="fsel" id="cx-alert-goto">
+                  <option value="events">Events</option><option value="leads">Leads</option><option value="partners">Partners</option><option value="portals">Portals</option>
+                </select>
+              </div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Activity Feed (4 items)</div>
+              <div class="field"><label class="flbl">Item 1</label><input type="text" class="fin" id="cx-feed1" value="CTPOA Event attended — 3 landlord contacts made"></div>
+              <div class="field"><label class="flbl">Item 2</label><input type="text" class="fin" id="cx-feed2" value="NAHREP registered — April 8 event confirmed"></div>
+              <div class="field"><label class="flbl">Item 3</label><input type="text" class="fin" id="cx-feed3" value="Real estate exam scheduled for next month"></div>
+              <div class="field"><label class="flbl">Item 4</label><input type="text" class="fin" id="cx-feed4" value="Partner Ecosystem — 100+ sponsors onboarded"></div>
+            </div>
+            <button class="fbtn" onclick="nxApplyHomeScreen()">✅ &nbsp;Apply to Home Screen</button>
+          </div>
+
+          <!-- ▸ TEAM EDITOR -->
+          <div id="scr-panel-team" style="display:none">
+            <div class="profile-section">
+              <div class="profile-section-ttl">⚡ Team Screen — Header</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Eyebrow</label><input type="text" class="fin" id="cx-team-eyebrow" value="NEXRU Group LLC"></div>
+                <div class="field"><label class="flbl">Subtitle</label><input type="text" class="fin" id="cx-team-sub" value="Every role, every revenue stream, one Team operation"></div>
+              </div>
+              <div class="field"><label class="flbl">Title</label><input type="text" class="fin" id="cx-team-title" value="Team Ecosystem & Operations Plan"></div>
+            </div>
+            <div id="team-member-editor"></div>
+            <button class="fbtn-sm" onclick="nxAddTeamMember()" style="margin-bottom:14px;width:100%">➕ Add Team Member</button>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Section Label</div>
+              <div class="field"><label class="flbl">Team Section Label</label><input type="text" class="fin" id="cx-team-sec-lbl" value="The Team"></div>
+              <div class="field"><label class="flbl">Plan Section Label</label><input type="text" class="fin" id="cx-team-plan-lbl" value="The Operation Plan"></div>
+            </div>
+            <button class="fbtn" onclick="nxApplyTeamScreen()">✅ &nbsp;Apply to Team Screen</button>
+          </div>
+
+          <!-- ▸ EVENTS EDITOR -->
+          <div id="scr-panel-events" style="display:none">
+            <div class="profile-section">
+              <div class="profile-section-ttl">🗓️ Events Screen — Header</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Eyebrow</label><input type="text" class="fin" id="cx-ev-eyebrow" value="2026 Calendar"></div>
+                <div class="field"><label class="flbl">Subtitle</label><input type="text" class="fin" id="cx-ev-sub" value="Every event, every goal, every target conversation"></div>
+              </div>
+              <div class="field"><label class="flbl">Title</label><input type="text" class="fin" id="cx-ev-title" value="Events"></div>
+            </div>
+            <div id="event-card-editor"></div>
+            <button class="fbtn-sm" onclick="nxAddEventCard()" style="margin-bottom:14px;width:100%">➕ Add Event</button>
+            <button class="fbtn" onclick="nxApplyEventsScreen()">✅ &nbsp;Apply to Events Screen</button>
+          </div>
+
+          <!-- ▸ LEADS EDITOR -->
+          <div id="scr-panel-leads" style="display:none">
+            <div class="profile-section">
+              <div class="profile-section-ttl">📇 Leads Screen — Header</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Eyebrow</label><input type="text" class="fin" id="cx-ld-eyebrow" value="In the Field"></div>
+                <div class="field"><label class="flbl">Title</label><input type="text" class="fin" id="cx-ld-title" value="Capture a Lead"></div>
+              </div>
+              <div class="field"><label class="flbl">Subtitle</label><input type="text" class="fin" id="cx-ld-sub" value="Add new contacts instantly — no pen, no paper"></div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">"Where We Met" Dropdown Options</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px">One option per line. These show in the lead capture form.</div>
+              <textarea class="fta" id="cx-ld-events" style="min-height:140px">CBNA — Wednesday Networking
+HBRA — General Membership Meeting
+Multi-Chamber at MoCA / Norwalk
+CT Home &amp; Remodeling Show
+NAHREP Fairfield County
+CTPOA Event
+Direct Referral
+Other</textarea>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Contact Type Options</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px">One type per line.</div>
+              <textarea class="fta" id="cx-ld-types" style="min-height:140px">Homeowner — Renovation Interest
+Real Estate Agent / Broker
+Property Investor / Developer
+Subcontractor / Trade Partner
+Landlord / Property Manager
+Insurance Agent / Adjuster
+Architect / Designer
+Business Owner / Referral Partner
+Lender / Mortgage Broker
+Other</textarea>
+            </div>
+            <button class="fbtn" onclick="nxApplyLeadsScreen()">✅ &nbsp;Apply to Leads Screen</button>
+          </div>
+
+          <!-- ▸ LISTS EDITOR -->
+          <div id="scr-panel-lists" style="display:none">
+            <div class="profile-section">
+              <div class="profile-section-ttl">📁 Lists Screen — Header</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Eyebrow</label><input type="text" class="fin" id="cx-lt-eyebrow" value="Field Operations"></div>
+                <div class="field"><label class="flbl">Title</label><input type="text" class="fin" id="cx-lt-title" value="Lists &amp; Files"></div>
+              </div>
+              <div class="field"><label class="flbl">Subtitle</label><input type="text" class="fin" id="cx-lt-sub" value="Checklists, docs, and photos at your fingertips"></div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Booking Card (Calendly Block)</div>
+              <div class="field"><label class="flbl">Card Title</label><input type="text" class="fin" id="cx-lt-card-ttl" value="Schedule a 30-Min Call"></div>
+              <div class="field"><label class="flbl">Card Description</label><input type="text" class="fin" id="cx-lt-card-dsc" value="Connect with the NEXRU team — strategy, projects, partnerships"></div>
+              <div class="field"><label class="flbl">Calendly URL</label><input type="url" class="fin" id="cx-lt-cal-url" value="https://calendly.com/nexrugroup-info/30min"></div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Pre-Built List Templates</div>
+              <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Auto-create these lists when the screen loads. Format: ListName|Category|item1,item2,item3</div>
+              <textarea class="fta" id="cx-lt-templates" style="min-height:120px">Event Prep Checklist|Event Prep|Print business cards,Charge phone,Download this app,Set up lead capture,Bring portfolio screenshots
+Site Walkthrough|Job Site|Take before photos,Document measurements,Note scope items,Check permit status,Review material list</textarea>
+            </div>
+            <button class="fbtn" onclick="nxApplyListsScreen()">✅ &nbsp;Apply to Lists Screen</button>
+          </div>
+
+          <!-- ▸ PORTALS EDITOR -->
+          <div id="scr-panel-portals" style="display:none">
+            <div class="profile-section">
+              <div class="profile-section-ttl">⚙️ Portals Screen — Header</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Eyebrow</label><input type="text" class="fin" id="cx-po-eyebrow" value="NEXRU Systems"></div>
+                <div class="field"><label class="flbl">Title</label><input type="text" class="fin" id="cx-po-title" value="Portals, MLS &amp; Association"></div>
+              </div>
+              <div class="field"><label class="flbl">Subtitle</label><input type="text" class="fin" id="cx-po-sub" value="Your full technology stack"></div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Membership Card</div>
+              <div class="field"><label class="flbl">Association Label</label><input type="text" class="fin" id="cx-po-mc-lbl" value="NEXRU Contractor Association"></div>
+              <div class="field"><label class="flbl">Network Name</label><input type="text" class="fin" id="cx-po-mc-name" value="NEXRU Partner Network"></div>
+              <div class="field"><label class="flbl">Location</label><input type="text" class="fin" id="cx-po-mc-loc" value="Fairfield County · CT · New England"></div>
+              <div class="field"><label class="flbl">Badges (comma separated)</label><input type="text" class="fin" id="cx-po-mc-badges" value="BBB Vetted,HBRA Affiliated,CTPOA Vendor,Group Rates,CBNA Member"></div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Portal Cards (4 cards)</div>
+              <div id="portal-card-editor"></div>
+            </div>
+            <button class="fbtn" onclick="nxApplyPortalsScreen()">✅ &nbsp;Apply to Portals Screen</button>
+          </div>
+
+          <!-- ▸ CONNECT EDITOR -->
+          <div id="scr-panel-connect" style="display:none">
+            <div class="profile-section">
+              <div class="profile-section-ttl">📱 Connect Screen — Hero Card</div>
+              <div class="field"><label class="flbl">Avatar Emoji</label><input type="text" class="fin" id="cx-qr-avatar" value="👔" style="font-size:24px;text-align:center"></div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Display Name</label><input type="text" class="fin" id="cx-qr-name" value="Daniels Calderon"></div>
+                <div class="field"><label class="flbl">Title</label><input type="text" class="fin" id="cx-qr-title" value="Co-Founder · NEXRU Group LLC · Fairfield County, CT"></div>
+              </div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Phone</label><input type="text" class="fin" id="cx-qr-phone" value="(475) 988-6370"></div>
+                <div class="field"><label class="flbl">Email</label><input type="text" class="fin" id="cx-qr-email" value="info@nexrugroup.com"></div>
+              </div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Website</label><input type="text" class="fin" id="cx-qr-web" value="nexrugroup.com"></div>
+                <div class="field"><label class="flbl">Location Line</label><input type="text" class="fin" id="cx-qr-loc" value="Fairfield County · CT · New England"></div>
+              </div>
+              <div class="field"><label class="flbl">CTA Button Label</label><input type="text" class="fin" id="cx-qr-cta" value="Open Digital Business Card"></div>
+              <div class="field"><label class="flbl">CTA Button URL</label><input type="url" class="fin" id="cx-qr-cta-url" value="https://nexrugroup.com"></div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Quick Share Links (3 links)</div>
+              <div id="connect-link-editor"></div>
+            </div>
+            <button class="fbtn" onclick="nxApplyConnectScreen()">✅ &nbsp;Apply to Connect Screen</button>
+          </div>
+
+          <!-- ▸ PARTNERS EDITOR -->
+          <div id="scr-panel-partners" style="display:none">
+            <div class="profile-section">
+              <div class="profile-section-ttl">⭐ Partners Screen — Header</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Eyebrow</label><input type="text" class="fin" id="cx-pa-eyebrow" value="Exclusive Sponsor Directory"></div>
+                <div class="field"><label class="flbl">Title</label><input type="text" class="fin" id="cx-pa-title" value="Partner Ecosystem"></div>
+              </div>
+              <div class="field"><label class="flbl">Subtitle</label><input type="text" class="fin" id="cx-pa-sub" value="Our vetted local network — trusted partners, mutual referrals"></div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Add New Partner</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Logo Emoji</label><input type="text" class="fin" id="np-ico" placeholder="🏘️" style="font-size:22px;text-align:center"></div>
+                <div class="field"><label class="flbl">Business Name *</label><input type="text" class="fin" id="np-biz" placeholder="Premier Realty Group"></div>
+              </div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Category</label>
+                  <select class="fsel" id="np-cat">
+                    <option>Real Estate</option><option>Finance</option><option>Insurance</option><option>Legal</option>
+                    <option>Architecture</option><option>Materials</option><option>Technology</option><option>Marketing</option>
+                    <option>Trades</option><option>Property Mgmt</option><option>Environmental</option><option>Accounting</option>
+                  </select>
+                </div>
+                <div class="field"><label class="flbl">Color Accent</label>
+                  <select class="fsel" id="np-color">
+                    <option value="pc-gold">Gold</option><option value="pc-blue">Blue</option><option value="pc-green">Green</option>
+                    <option value="pc-pur">Purple</option><option value="pc-red">Red</option><option value="pc-ora">Orange</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field"><label class="flbl">Description</label><textarea class="fta" id="np-dsc" placeholder="What they do and how it connects to NEXRU..." style="min-height:70px"></textarea></div>
+              <button class="fbtn-sm" onclick="nxCxAddPartner()" style="width:100%">➕ Add Partner to Grid</button>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Current Partners (<span id="cx-partner-count">0</span>)</div>
+              <div id="cx-partner-list"></div>
+            </div>
+            <button class="fbtn" onclick="nxApplyPartnersScreen()">✅ &nbsp;Apply Header to Partners Screen</button>
+          </div>
+
+          <!-- ▸ SUBS EDITOR -->
+          <div id="scr-panel-subs" style="display:none">
+            <div class="profile-section">
+              <div class="profile-section-ttl">🔧 Subs Screen — Header</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Eyebrow</label><input type="text" class="fin" id="cx-sb-eyebrow" value="NEXRU Sub Network"></div>
+                <div class="field"><label class="flbl">Title</label><input type="text" class="fin" id="cx-sb-title" value="Sub Client Portal"></div>
+              </div>
+              <div class="field"><label class="flbl">Subtitle</label><input type="text" class="fin" id="cx-sb-sub" value="Sub profiles, client history, and work performance records"></div>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Quick-Add Sub from Profile</div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">First Name</label><input type="text" class="fin" id="cx-sb-fn" placeholder="First"></div>
+                <div class="field"><label class="flbl">Last Name</label><input type="text" class="fin" id="cx-sb-ln" placeholder="Last"></div>
+              </div>
+              <div class="frow2">
+                <div class="field"><label class="flbl">Trade</label>
+                  <select class="fsel" id="cx-sb-trade">
+                    <option value="">Select trade...</option>
+                    <option>Electrician</option><option>Plumber</option><option>HVAC Technician</option><option>Roofer</option>
+                    <option>Carpenter / Millwork</option><option>Tile Setter</option><option>Flooring Installer</option>
+                    <option>Painter</option><option>Mason / Concrete</option><option>Insulation</option>
+                    <option>Drywall</option><option>Landscaping / Hardscape</option><option>Demo / Site Prep</option>
+                    <option>General Labor</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="field"><label class="flbl">Phone</label><input type="tel" class="fin" id="cx-sb-ph" placeholder="(203) 555-0000"></div>
+              </div>
+              <button class="fbtn-sm" onclick="nxCxAddSub()" style="width:100%;margin-bottom:8px">➕ Register Sub</button>
+            </div>
+            <div class="profile-section">
+              <div class="profile-section-ttl">Registered Subs (<span id="cx-sub-count">0</span>)</div>
+              <div id="cx-sub-list"></div>
+            </div>
+            <button class="fbtn" onclick="nxApplySubsScreen()">✅ &nbsp;Apply Header to Subs Screen</button>
+          </div>
+
+        </div><!-- /pr-panel-screens -->
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /body -->
+</div><!-- /app -->
+
+<div class="toast-wrap"><div class="toast" id="nxtoast"></div></div>
+<div id="nxmodal" onclick="nxcloseModal(event)">
+  <div id="nxmsheet"><div class="pill"></div><div id="nxminner"></div></div>
+</div>
+<div id="nxlightbox" onclick="this.classList.remove('open')">
+  <div class="lb-close">✕</div>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── NAV TOGGLE ── */
+let navCollapsed = localStorage.getItem('nxNavCollapsed') === 'true';
+const sidebar = document.getElementById('sidebar');
+const toggle = document.getElementById('nav-toggle');
+
+// Auto-collapse on tablet-size
+function nxCheckBreakpoint(){
+  const w = window.innerWidth;
+  if(w < 640) return; // handled by CSS (bottom nav)
+  if(w < 900 && !navCollapsed){
+    sidebar.classList.add('collapsed');
+    if(toggle) toggle.textContent='▷';
+  } else if(w >= 900 && navCollapsed === false){
+    sidebar.classList.remove('collapsed');
+    if(toggle) toggle.textContent='☰';
+  } else {
+    applyNav();
+  }
+}
+
+function applyNav(){
+  if(window.innerWidth < 640) return;
+  if(navCollapsed){sidebar.classList.add('collapsed');if(toggle) toggle.textContent='▷';}
+  else{sidebar.classList.remove('collapsed');if(toggle) toggle.textContent='☰';}
+}
+applyNav();
+
+// Listen for resize
+let nxResizeTimer;
+window.addEventListener('resize', ()=>{
+  clearTimeout(nxResizeTimer);
+  nxResizeTimer = setTimeout(nxCheckBreakpoint, 120);
+});
+// Also run on initial viewport change (rotation)
+window.addEventListener('orientationchange', ()=>setTimeout(nxCheckBreakpoint, 300));
+
+window.nxToggleNav = function(){
+  navCollapsed = !navCollapsed;
+  localStorage.setItem('nxNavCollapsed', navCollapsed);
+  applyNav();
+};
+
+/* ── NAVIGATION ── */
+const screenLabels={home:'Home',ecosystem:'Team',events:'Events',leads:'Leads',lists:'Lists',portals:'Portals',qr:'Connect',partners:'Partners',subs:'Subs',profile:'Profile'};
+window.nxgo = function(n, el){
+  document.querySelectorAll('#app .screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+n).classList.add('on');
+  document.querySelectorAll('#app .tab').forEach(t=>t.classList.remove('on'));
+  (el||document.getElementById('t-'+n)).classList.add('on');
+  const lbl = document.getElementById('hdr-screen');
+  if(lbl) lbl.textContent = screenLabels[n]||n;
+  const c = document.getElementById('nxcontent');
+  if(c) c.scrollTop = 0;
+};
+
+/* ── SUBTABS ── */
+window.nxSubTab = function(n){
+  document.querySelectorAll('.subtab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('sub-'+n).classList.add('on');
+  document.getElementById('panel-lists').style.display = n==='lists'?'block':'none';
+  document.getElementById('panel-uploads').style.display = n==='uploads'?'block':'none';
+};
+
+/* ── TOAST ── */
+let nxTT;
+window.nxtoast = function(msg, type){
+  const t = document.getElementById('nxtoast');
+  t.textContent = msg;
+  t.className = 'toast show'+(type?' '+type:'');
+  clearTimeout(nxTT);
+  nxTT = setTimeout(()=>{ t.className='toast'; }, 3300);
+};
+
+/* ── HERO STATS ── */
+const statVals = {events:'12', networks:'5', pipeline:'∞'};
+window.nxAdjStat = function(k, d){
+  let n = parseFloat(statVals[k]);
+  if(isNaN(n)) n = 0;
+  n = Math.max(0, n+d);
+  statVals[k] = String(n);
+  document.getElementById('sv-'+k).textContent = statVals[k];
+};
+
+/* ── KPI EDIT ── */
+window.nxEditKpi = function(id, el){
+  const val = prompt('Update ' + id + ':', el.textContent);
+  if(val !== null && val.trim()){
+    el.textContent = val.trim();
+    nxtoast('KPI updated','gold');
+    // Sync to profile fields
+    const map = {'projects':'pr-kpi-proj','clients':'pr-kpi-clients','revenue':'pr-kpi-rev','rating':'pr-kpi-rating','leads-count':null};
+    if(map[id]){ const f=document.getElementById(map[id]); if(f) f.value=val.trim(); }
+  }
+};
+
+/* ── MODALS ── */
+const modals = {
+  daniels:{title:'Daniels Calderon — Co-Founder',body:'<strong>Your role in the ecosystem:</strong><br><br>You are the face of NEXRU in every room. Your job is to be at every event, show the app, show the portfolio, and convert every handshake into a project or referral.<br><br><strong class="mgold">After your real estate exam:</strong> You become a licensed agent AND co-founder of a construction company. Find properties, renovate through NEXRU, earn commission on the sale.<br><br><strong class="mgold">Public adjuster track:</strong> CT public adjuster license = negotiate insurance claims AND do the repair work. Double revenue on every storm event.'},
+  mom:{title:'Marta Meregildo — Co-Founder',body:'<strong>Her strategic value:</strong><br><br>Her HBRA membership gives NEXRU access to 450+ vetted subs. Her women-in-construction network opens DEI contracts, government bids, and union projects.<br><br><strong class="mgold">Admin backbone:</strong> She runs the office ops — contracts, permits, invoicing, licensing compliance.'},
+  brother:{title:'Samuel Meregildo — Ops Lead',body:'<strong>The field executor:</strong><br><br>Samuel runs every active job site so Daniels stays at the networking and sales level. He manages subs daily, uploads progress photos, submits daily logs.<br><br><strong class="mgold">His portal:</strong> The contractor portal is built specifically for his workflow.'},
+  subs:{title:'Vetted Sub Network',body:'<strong>The NEXRU Association model:</strong><br><br>Subs pay a membership fee to join the NEXRU network. They get: group material rates, contractor portal login, NEXRU verified badge, first call on all NEXRU jobs, and license/insurance renewal reminders.<br><br><strong class="mgold">Where to recruit:</strong> HBRA General Membership Meeting March 4. BBB directory. CTPOA vendor network.'},
+  cbna:{title:'CBNA — Wednesday Plan',body:'<strong>Exactly what to do Wednesday:</strong><br><br>1. Walk in with this app on your phone and nexrugroup.com pulled up.<br><br>2. Introduce yourself: <em>"I\'m Daniels Calderon, co-founder of NEXRU Group — design-build and property management in Fairfield County."</em><br><br>3. Show the portfolio page. Let them scroll it.<br><br>4. Show the Team screen — the operation plan stops people cold.<br><br>5. Ask: <em>"Do you own or invest in property? Do you know contractors looking for steady work?"</em><br><br>6. Capture every contact in the Leads tab before you leave the conversation.'},
+  hbra:{title:'HBRA March 4 — Sub Recruiting',body:'<strong>Goal: Build your sub database</strong><br><br>Talk to every specialty trade — electricians, plumbers, tile setters, roofers, HVAC, painters.<br><br>Ask: <em>"We\'re NEXRU Group — we have active projects and we\'re building our preferred sub list. Are you taking on new GC relationships?"</em><br><br>Collect: name, trade, license number, insurance carrier, phone, email.<br><br><strong class="mgold">Follow up within 24 hours</strong> with an email introducing the NEXRU contractor portal and association model.'}
+};
+window.nxmodal = function(k){
+  const m = modals[k];
+  if(!m) return;
+  document.getElementById('nxminner').innerHTML = `<div class="mttl">${m.title}</div><div class="mbody">${m.body}</div><button class="mbtn mbtn-gh" onclick="nxcloseModal()">Close</button>`;
+  document.getElementById('nxmodal').classList.add('open');
+};
+window.nxcloseModal = function(e){
+  if(!e || e.target===document.getElementById('nxmodal'))
+    document.getElementById('nxmodal').classList.remove('open');
+};
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.getElementById('nxmodal').classList.remove('open'); });
+
+/* ── SEND LEAD MODAL ── */
+window.nxOpenSendLead = function(p){
+  document.getElementById('nxminner').innerHTML = `
+    <div class="mttl">Send a Lead</div>
+    <div class="mbody" style="margin-bottom:16px">Referring a contact to <strong>${p}</strong></div>
+    <div class="field" style="margin-bottom:12px"><label class="flbl">Contact Name</label><input type="text" class="fin" placeholder="Full name" id="sl-name"></div>
+    <div class="field" style="margin-bottom:12px"><label class="flbl">Phone / Email</label><input type="text" class="fin" placeholder="(203) 555-0000" id="sl-contact"></div>
+    <div class="field" style="margin-bottom:12px"><label class="flbl">What They Need</label><textarea class="fta" placeholder="Brief description..." id="sl-note" style="min-height:70px"></textarea></div>
+    <button class="mbtn mbtn-g" onclick="nxSubmitSendLead('${p.replace(/'/g,"\\'")}')">📤 &nbsp;Send Referral</button>
+    <button class="mbtn mbtn-gh" onclick="nxcloseModal()">Cancel</button>`;
+  document.getElementById('nxmodal').classList.add('open');
+};
+window.nxSubmitSendLead = function(p){
+  const n = document.getElementById('sl-name').value.trim();
+  if(!n){ nxtoast('Enter a contact name first'); return; }
+  document.getElementById('nxmodal').classList.remove('open');
+  nxtoast('✓ Referral sent to '+p, 'gold');
+};
+
+/* ── LEADS ── */
+const LEADS_DB = [
+  {name:'Robert Chen',co:'Independent Investor',type:'Property Investor / Developer',ev:'CTPOA Event',note:'Interested in turnkey flip packages',stage:'new',val:'',date:'Mar 1'},
+  {name:'Maria Santos',co:'Century 21',type:'Real Estate Agent / Broker',ev:'NAHREP',note:'Needs contractor partner for buyer referrals',stage:'qualified',val:'45000',date:'Mar 2'},
+];
+let leadFilter = 'all';
+const contactIcons = {'Homeowner — Renovation Interest':'🏠','Real Estate Agent / Broker':'🏘️','Property Investor / Developer':'💼','Subcontractor / Trade Partner':'🔧','Landlord / Property Manager':'🔑','Insurance Agent / Adjuster':'📄','Architect / Designer':'📐','Business Owner / Referral Partner':'🤝','Lender / Mortgage Broker':'🏦','Other':'👤'};
+const stageToneMap = {won:'var(--grn)',lost:'var(--red)',negotiating:'var(--ora)',proposal_sent:'var(--ora)',qualified:'var(--blu)',contacted:'var(--muted)',new:'var(--faint)'};
+
+function renderLeads(){
+  const el = document.getElementById('nxleads');
+  const list = leadFilter==='all' ? LEADS_DB : LEADS_DB.filter(l=>l.stage===leadFilter);
+  const won = LEADS_DB.filter(l=>l.stage==='won').length;
+  const psum = document.getElementById('lead-pipeline-summary');
+  if(psum) psum.textContent = `${LEADS_DB.length} total · ${won} won`;
+  el.innerHTML = list.map((l,i)=>`
+    <div class="ldc">
+      <div class="ldav" style="background:var(--gd)">${contactIcons[l.type]||'👤'}</div>
+      <div style="flex:1;min-width:0">
+        <div class="ldnm">${l.name}${l.co?' — '+l.co:''}</div>
+        <div class="ldmt">${l.type||'Contact'} · ${l.ev||'In the field'}</div>
+        ${l.note?`<div class="ldno">${l.note.substring(0,70)}${l.note.length>70?'…':''}</div>`:''}
+        ${l.val?`<div style="font-size:11px;color:var(--gold);font-weight:600;margin-top:3px">Est. $${parseInt(l.val).toLocaleString()}</div>`:''}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+        <div class="ldbdg" style="background:var(--gd);color:var(--gold)">${l.date}</div>
+        <div style="font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:5px;border:.5px solid;color:${stageToneMap[l.stage]||'var(--muted)'};border-color:${stageToneMap[l.stage]||'var(--muted)'}33">${l.stage.replace(/_/g,' ')}</div>
+        <button onclick="LEADS_DB.splice(${i},1);renderLeads()" style="background:var(--rdd);color:var(--red);border:none;border-radius:6px;padding:3px 8px;font-size:10px;cursor:pointer">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+window.nxFilterLeads = function(filter, btn){
+  leadFilter = filter;
+  document.querySelectorAll('#s-leads .pf-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderLeads();
+};
+
+window.nxSaveLead = function() {
+  const fn = document.getElementById('lf-fn').value.trim(),
+        ln = document.getElementById('lf-ln').value.trim();
+  
+  if (!fn && !ln) { nxtoast('Enter a name first'); return; }
+
+  const l = {
+    name: [fn, ln].filter(Boolean).join(' '),
+    co: document.getElementById('lf-co').value.trim(),
+    phone: document.getElementById('lf-ph').value.trim(),
+    email: document.getElementById('lf-em').value.trim(),
+    type: document.getElementById('lf-ty').value,
+    ev: document.getElementById('lf-ev').value,
+    stage: document.getElementById('lf-stage').value,
+    note: document.getElementById('lf-no').value.trim(),
+    val: document.getElementById('lf-val').value.trim(),
+    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  };
+
+  LEADS_DB.unshift(l);
+  nxClearLead();
+  renderLeads();
+  nxtoast('✓ Lead saved & sending email...', 'gold');
+
+  // 🚀 LIVE ZAPIER CONNECTION
+fetch('https://hooks.zapier.com/hooks/catch/26688833/u0ndopf/', {
+  method: 'POST',
+  mode: 'no-cors', // This is vital for the web app
+  body: JSON.stringify(l)
+}).catch(e => console.log('Zapier Error', e));
+ };
+
+  // Save to your app screen
+  LEADS_DB.unshift(l);
+  nxClearLead();
+  renderLeads();
+  nxtoast('✓ Lead saved & sending email...', 'gold');
+
+  // 🚀 TWO-WAY EMAIL SYSTEM: Sends to Zapier to email both you and the client
+  fetch('https://hooks.zapier.com/hooks/catch/26688833/u0ndopf/', {
+    method: 'POST',
+    mode: 'no-cors',
+    body: JSON.stringify(l)
+  }).catch(e => console.log('Zapier Error', e));
+};
+window.nxClearLead = function(){
+  ['lf-fn','lf-ln','lf-co','lf-ph','lf-em','lf-no','lf-val'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('lf-ty').value='';
+  document.getElementById('lf-ev').value='';
+  document.getElementById('lf-stage').value='new';
+};
+
+/* ── CHECKLISTS ── */
+const nxLists = [];
+let listIdCounter = 0;
+window.nxCreateList = function(){
+  const n = document.getElementById('new-list-name').value.trim();
+  if(!n){ nxtoast('Enter a list name first'); return; }
+  const cat = document.getElementById('new-list-cat').value;
+  nxLists.push({id:++listIdCounter, name:n, cat, items:[]});
+  document.getElementById('new-list-name').value = '';
+  renderLists();
+  nxtoast('✓ List created — '+n, 'gold');
+};
+window.nxAddItem = function(lid){
+  const inp = document.getElementById('li-inp-'+lid);
+  const text = inp ? inp.value.trim() : '';
+  if(!text) return;
+  const list = nxLists.find(l=>l.id===lid);
+  if(!list) return;
+  list.items.push({id:Date.now()+Math.random(), text, done:false});
+  inp.value = '';
+  renderListItems(lid);
+  updateListCount(lid);
+};
+window.nxToggleItem = function(lid, iid){
+  const list = nxLists.find(l=>l.id===lid);
+  if(!list) return;
+  const item = list.items.find(i=>i.id===iid);
+  if(item){ item.done=!item.done; renderListItems(lid); updateListCount(lid); }
+};
+window.nxDeleteItem = function(lid, iid){
+  const list = nxLists.find(l=>l.id===lid);
+  if(!list) return;
+  list.items = list.items.filter(i=>i.id!==iid);
+  renderListItems(lid);
+  updateListCount(lid);
+};
+window.nxDeleteList = function(lid){
+  const idx = nxLists.findIndex(l=>l.id===lid);
+  if(idx>-1) nxLists.splice(idx,1);
+  renderLists();
+};
+window.nxAddItemKey = function(e, lid){ if(e.key==='Enter') nxAddItem(lid); };
+
+function updateListCount(lid){
+  const list = nxLists.find(l=>l.id===lid);
+  if(!list) return;
+  const done = list.items.filter(i=>i.done).length;
+  const el = document.getElementById('lcount-'+lid);
+  if(el) el.textContent = list.items.length ? done+'/'+list.items.length+' done' : 'Empty';
+}
+function renderListItems(lid){
+  const list = nxLists.find(l=>l.id===lid);
+  const c = document.getElementById('litems-'+lid);
+  if(!list||!c) return;
+  c.innerHTML = list.items.map(item=>`
+    <div class="list-item${item.done?' done':''}">
+      <div class="li-check${item.done?' checked':''}" onclick="nxToggleItem(${lid},${item.id})">${item.done?'✓':''}</div>
+      <div class="li-text">${item.text}</div>
+      <div class="li-del" onclick="nxDeleteItem(${lid},${item.id})">✕</div>
+    </div>`).join('');
+}
+function renderLists(){
+  const c = document.getElementById('lists-container');
+  if(!c) return;
+  if(!nxLists.length){
+    c.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--muted);font-size:14px">No lists yet — create one above</div>`;
+    return;
+  }
+  c.innerHTML = nxLists.map(list=>`
+    <div class="fcard" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px">
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:3px">${list.cat}</div>
+          <div style="font-size:15px;font-weight:600">${list.name}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="lcount-${list.id}" style="font-size:11px;color:var(--muted)">Empty</span>
+          <div style="cursor:pointer;font-size:18px;padding:4px" onclick="nxDeleteList(${list.id})">🗑️</div>
+        </div>
+      </div>
+      <div id="litems-${list.id}"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <input type="text" class="lt-inp" placeholder="Add item..." id="li-inp-${list.id}" onkeydown="nxAddItemKey(event,${list.id})">
+        <button class="fbtn-sm" onclick="nxAddItem(${list.id})">Add</button>
+      </div>
+    </div>`).join('');
+  nxLists.forEach(l=>{ renderListItems(l.id); updateListCount(l.id); });
+}
+
+/* ── FILE UPLOADS ── */
+const nxFiles=[], nxImages=[];
+const FICONS={pdf:'📄',doc:'📝',docx:'📝',xls:'📊',xlsx:'📊',txt:'📃',default:'📁'};
+function getFileIcon(n){ const e=n.split('.').pop().toLowerCase(); return FICONS[e]||FICONS.default; }
+function fmtSz(b){ if(b<1024)return b+' B'; if(b<1048576)return(b/1024).toFixed(1)+' KB'; return(b/1048576).toFixed(1)+' MB'; }
+window.nxHandleDrop = function(e){ e.preventDefault(); nxHandleFiles(e.dataTransfer.files); };
+window.nxHandleFiles = function(files){
+  Array.from(files).forEach(file=>{
+    if(file.type.startsWith('image/')){
+      const r=new FileReader();
+      r.onload=ev=>{ nxImages.push({id:Date.now()+Math.random(),name:file.name,src:ev.target.result}); renderUploads(); };
+      r.readAsDataURL(file);
+    } else {
+      nxFiles.push({id:Date.now()+Math.random(),name:file.name,size:fmtSz(file.size)});
+      renderUploads();
+    }
+  });
+  nxtoast('✓ '+files.length+' file'+(files.length>1?'s':'')+' uploaded','gold');
+};
+function renderUploads(){
+  const noEl=document.getElementById('no-uploads');
+  const imgGrid=document.getElementById('nx-img-grid');
+  const fileList=document.getElementById('nx-file-list');
+  const hasAny=nxImages.length||nxFiles.length;
+  if(noEl) noEl.style.display=hasAny?'none':'block';
+  if(imgGrid) imgGrid.innerHTML=nxImages.map(img=>`<div class="img-thumb" onclick="nxOpenLightbox('${img.src}')"><img src="${img.src}" alt="${img.name}"></div>`).join('');
+  if(fileList) fileList.innerHTML=nxFiles.map(f=>`<div style="background:var(--card);border:.5px solid var(--bdr);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:8px"><div style="width:44px;height:44px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:22px">${getFileIcon(f.name)}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</div><div style="font-size:11px;color:var(--muted)">${f.size}</div></div></div>`).join('');
+}
+window.nxOpenLightbox = function(src){ document.getElementById('lb-img').src=src; document.getElementById('nxlightbox').classList.add('open'); };
+
+const qrImages=[];
+window.nxHandleDropQr = function(e){ e.preventDefault(); nxHandleFilesQr(e.dataTransfer.files); };
+window.nxHandleFilesQr = function(files){
+  Array.from(files).forEach(file=>{
+    if(file.type.startsWith('image/')){
+      const r=new FileReader();
+      r.onload=ev=>{ qrImages.push({id:Date.now()+Math.random(),src:ev.target.result}); document.getElementById('qr-img-grid').innerHTML=qrImages.map(img=>`<div class="img-thumb"><img src="${img.src}" alt="Site photo"></div>`).join(''); };
+      r.readAsDataURL(file);
+    }
+  });
+  nxtoast('✓ Photo added','gold');
+};
+
+/* ── PARTNERS ── */
+const PARTNERS=[
+  {cat:'Real Estate',color:'pc-gold',ico:'🏘️',bdg:'background:var(--gd);color:var(--gold)',biz:'Calloway Realty Group',dsc:'Premier residential & commercial brokerage. Fixer-upper referrals to NEXRU.'},
+  {cat:'Real Estate',color:'pc-gold',ico:'🏡',bdg:'background:var(--gd);color:var(--gold)',biz:'Premier Home Sales CT',dsc:'Top-producing RE team in Westport & Greenwich. Exclusive NEXRU preferred contractor.'},
+  {cat:'Real Estate',color:'pc-gold',ico:'🗝️',bdg:'background:var(--gd);color:var(--gold)',biz:'Shoreline Properties Group',dsc:'Coastal CT specialists — Darien, Westport, Fairfield. High-end renovation pipeline.'},
+  {cat:'Real Estate',color:'pc-gold',ico:'📋',bdg:'background:var(--gd);color:var(--gold)',biz:'NAHREP Fairfield Network',dsc:'Hispanic real estate professionals. Agent referral source for NEXRU projects.'},
+  {cat:'Real Estate',color:'pc-gold',ico:'🏦',bdg:'background:var(--gd);color:var(--gold)',biz:'Greenwich Luxury Homes',dsc:'$2M+ residential specialists. Pre-listing renovations and staging upgrades.'},
+  {cat:'Finance',color:'pc-ora',ico:'🏦',bdg:'background:var(--ord);color:var(--ora)',biz:'Blueprint Financial',dsc:'Construction loans, hard money, bridge financing. Fast closings for NEXRU investors.'},
+  {cat:'Finance',color:'pc-ora',ico:'💵',bdg:'background:var(--ord);color:var(--ora)',biz:'Fairfield County Hard Money',dsc:'Same-day approval on fix-and-flip loans up to $2M.'},
+  {cat:'Finance',color:'pc-ora',ico:'🔄',bdg:'background:var(--ord);color:var(--ora)',biz:'Meridian Mortgage Group',dsc:'Renovation mortgages (203k, HomeStyle). Connects homebuyers with NEXRU.'},
+  {cat:'Finance',color:'pc-ora',ico:'💳',bdg:'background:var(--ord);color:var(--ora)',biz:'First County Bank CT',dsc:'Local community bank — SBA loans, lines of credit, contractor banking.'},
+  {cat:'Insurance',color:'pc-green',ico:'🛡️',bdg:'background:var(--gnd);color:var(--grn)',biz:'Summit Insurance Group',dsc:'Contractor liability, workers comp, and builders risk. Preferred rates for NEXRU.'},
+  {cat:'Insurance',color:'pc-green',ico:'🏠',bdg:'background:var(--gnd);color:var(--grn)',biz:'Homeowner Claims Advocates',dsc:'Public adjusting firm. They settle the claim, NEXRU does the repairs.'},
+  {cat:'Insurance',color:'pc-green',ico:'🌊',bdg:'background:var(--gnd);color:var(--grn)',biz:'Northeast Flood & Storm Claims',dsc:'Disaster claims. Refers remediation and reconstruction to NEXRU.'},
+  {cat:'Insurance',color:'pc-green',ico:'🔒',bdg:'background:var(--gnd);color:var(--grn)',biz:'Guaranteed Rate Insurance CT',dsc:'Bundled home + contractor policies. Embedded referral to NEXRU for claim repairs.'},
+  {cat:'Legal',color:'pc-pur',ico:'⚖️',bdg:'background:var(--pud);color:var(--pur)',biz:'Forte Legal Partners',dsc:'Real estate and construction law. Contract review, dispute resolution.'},
+  {cat:'Legal',color:'pc-pur',ico:'📜',bdg:'background:var(--pud);color:var(--pur)',biz:'CT Construction Law Group',dsc:'Lien law, subcontract disputes, and owner disputes. Retainer for NEXRU projects.'},
+  {cat:'Legal',color:'pc-pur',ico:'📋',bdg:'background:var(--pud);color:var(--pur)',biz:'Stamford Zoning & Permit Law',dsc:'Land use, zoning variances, and permit appeals for complex projects.'},
+  {cat:'Architecture',color:'pc-blue',ico:'📐',bdg:'background:var(--bld);color:var(--blu)',biz:'Nair Architecture Studio',dsc:'Award-winning residential design. Concept renders to permit-ready drawings.'},
+  {cat:'Architecture',color:'pc-blue',ico:'🎨',bdg:'background:var(--bld);color:var(--blu)',biz:'Westport Interior Studio',dsc:'High-end interior design and FF&E procurement.'},
+  {cat:'Architecture',color:'pc-blue',ico:'📊',bdg:'background:var(--bld);color:var(--blu)',biz:'3D Renders CT',dsc:'Photorealistic 3D visualization for renovations.'},
+  {cat:'Materials',color:'pc-red',ico:'🪵',bdg:'background:var(--rdd);color:var(--red)',biz:'ProBuild Supply Co.',dsc:'Wholesale lumber, hardware, and building materials at group rates.'},
+  {cat:'Materials',color:'pc-red',ico:'🔩',bdg:'background:var(--rdd);color:var(--red)',biz:'CT Plumbing & HVAC Supply',dsc:'Wholesale plumbing fixtures, HVAC equipment. Net-30 for NEXRU members.'},
+  {cat:'Materials',color:'pc-red',ico:'⚡',bdg:'background:var(--rdd);color:var(--red)',biz:'Northeast Electrical Supply',dsc:'Commercial and residential electrical. Panel equipment and fixtures.'},
+  {cat:'Technology',color:'pc-blue',ico:'💻',bdg:'background:var(--bld);color:var(--blu)',biz:'BuilderTrend Certified Partner',dsc:'Project management software setup and training.'},
+  {cat:'Technology',color:'pc-blue',ico:'📱',bdg:'background:var(--bld);color:var(--blu)',biz:'SmartHome CT Integrators',dsc:'Lutron, Sonos, Control4, and security systems.'},
+  {cat:'Technology',color:'pc-blue',ico:'🤖',bdg:'background:var(--bld);color:var(--blu)',biz:'AI Estimating Solutions',dsc:'AI-powered takeoff and cost estimating. Reduces NEXRU bid time dramatically.'},
+  {cat:'Marketing',color:'pc-pur',ico:'📣',bdg:'background:var(--pud);color:var(--pur)',biz:'Stamford Marketing Group',dsc:'Digital ads, SEO, and social media for contractors.'},
+  {cat:'Marketing',color:'pc-pur',ico:'📸',bdg:'background:var(--pud);color:var(--pur)',biz:'CT Real Estate Photography',dsc:'Before/after project photography and video walkthroughs.'},
+  {cat:'Trades',color:'pc-gold',ico:'⚡',bdg:'background:var(--gd);color:var(--gold)',biz:'Fairfield Electric Services',dsc:'Licensed master electrician. Preferred NEXRU sub.'},
+  {cat:'Trades',color:'pc-gold',ico:'🚰',bdg:'background:var(--gd);color:var(--gold)',biz:'Westport Plumbing Co.',dsc:'Full-service plumbing for renovations.'},
+  {cat:'Trades',color:'pc-gold',ico:'🔨',bdg:'background:var(--gd);color:var(--gold)',biz:'CT Roofing Specialists',dsc:'Residential and commercial roofing. Storm damage repair.'},
+  {cat:'Trades',color:'pc-gold',ico:'🌿',bdg:'background:var(--gd);color:var(--gold)',biz:'Shoreline Landscaping & Hardscape',dsc:'Patios, walkways, retaining walls, and outdoor kitchens.'},
+  {cat:'Property Mgmt',color:'pc-green',ico:'🏠',bdg:'background:var(--gnd);color:var(--grn)',biz:'Fairfield County PM Group',dsc:'Full-service property management. Refers NEXRU for all improvements.'},
+  {cat:'Property Mgmt',color:'pc-green',ico:'🔑',bdg:'background:var(--gnd);color:var(--grn)',biz:'Stamford Rental Management',dsc:'200+ units under management. NEXRU preferred vendor.'},
+  {cat:'Property Mgmt',color:'pc-green',ico:'🌐',bdg:'background:var(--gnd);color:var(--grn)',biz:'CTPOA Vendor Network',dsc:'CT landlord association vendor directory. 500+ property owners.'},
+  {cat:'Environmental',color:'pc-green',ico:'🌿',bdg:'background:var(--gnd);color:var(--grn)',biz:'CT Energy Efficiency LLC',dsc:'Energy audits, air sealing, and weatherization. Rebate support.'},
+  {cat:'Environmental',color:'pc-green',ico:'☀️',bdg:'background:var(--gnd);color:var(--grn)',biz:'Fairfield Solar Installers',dsc:'Rooftop solar and battery storage.'},
+  {cat:'Accounting',color:'pc-pur',ico:'📊',bdg:'background:var(--pud);color:var(--pur)',biz:'CT Construction Accountants',dsc:'Job costing, WIP schedules, and contractor tax strategy.'},
+  {cat:'Accounting',color:'pc-pur',ico:'💰',bdg:'background:var(--pud);color:var(--pur)',biz:'Fairfield CPA Group',dsc:'Real estate investor tax strategy — 1031 exchanges, cost segregation.'},
+];
+
+window.nxFilterPartners = function(cat, el){
+  document.querySelectorAll('.pf-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  renderPartners(cat);
+};
+function renderPartners(filter){
+  const grid = document.getElementById('partner-grid');
+  const list = filter==='all' ? PARTNERS : PARTNERS.filter(p=>p.cat===filter);
+  grid.innerHTML = list.map(p=>`
+    <div class="pgcard ${p.color}">
+      <div class="plogo">${p.ico}</div>
+      <div class="pcatbdg" style="${p.bdg}">${p.cat}</div>
+      <div class="pbiz">${p.biz}</div>
+      <div class="pdsc">${p.dsc}</div>
+      <div class="pbtns">
+        <a href="#" class="pbtn-visit">🌐 Visit</a>
+        <button class="pbtn-lead" onclick="nxOpenSendLead('${p.biz.replace(/'/g,"\\'")}')">Send Lead</button>
+      </div>
+    </div>`).join('');
+}
+
+/* ── SUBS ── */
+let SUBS=[
+  {id:1,fn:'Miguel',ln:'Torres',trade:'Electrician',phone:'(203) 555-0181',lic:'CT-E-44821',ins:'Travelers',rating:5,status:'Active',
+   stats:{jobs:14,revenue:'$87,400',rating:'5.0',ontime:'100%'},
+   clients:[{id:101,name:'James & Patricia Hendricks',type:'Homeowner',icon:'🏠',addr:'22 Maple Ridge Rd, Westport CT',phone:'(203) 555-8877',email:'jhendricks@email.com',since:'Jan 2024',
+     work:[{proj:'Full Kitchen Renovation — Electrical',addr:'22 Maple Ridge Rd',date:'Oct 2024',val:'$12,400',status:'done',notes:'200A panel upgrade, island circuits'},
+           {proj:'Master Bath Addition — Rough-In',addr:'22 Maple Ridge Rd',date:'Mar 2025',val:'$4,200',status:'done',notes:'Radiant floor wiring, GFCI'},
+           {proj:'EV Charger + Garage Panel',addr:'22 Maple Ridge Rd',date:'Aug 2025',val:'$3,800',status:'done',notes:'Level 2 charger, sub-panel'}]}]},
+  {id:2,fn:'Carlos',ln:'Vega',trade:'Plumber',phone:'(203) 555-0294',lic:'CT-P-33192',ins:'Liberty Mutual',rating:5,status:'Active',
+   stats:{jobs:11,revenue:'$62,300',rating:'5.0',ontime:'91%'},
+   clients:[{id:201,name:'Sandra & Tom Briggs',type:'Homeowner',icon:'🏠',addr:'8 Birchwood Ln, Greenwich CT',phone:'(203) 555-6610',email:'tbriggs@gmail.com',since:'May 2024',
+     work:[{proj:'Full Bathroom Remodel — Plumbing',addr:'8 Birchwood Ln',date:'Jun 2024',val:'$7,800',status:'done',notes:'Shower pan, freestanding tub, dual-sink'},
+           {proj:'Kitchen Plumbing Renovation',addr:'8 Birchwood Ln',date:'Nov 2024',val:'$5,200',status:'done',notes:'Island sink, pot filler, filtration'}]}]},
+  {id:3,fn:'Rosa',ln:'Diaz',trade:'Tile Setter',phone:'(203) 555-0417',lic:'N/A',ins:'Nationwide',rating:5,status:'Active',
+   stats:{jobs:9,revenue:'$41,700',rating:'5.0',ontime:'89%'},
+   clients:[{id:301,name:'Chen & Park Developers',type:'Developer',icon:'🏗️',addr:'200 Atlantic Ave, Stamford',phone:'(203) 555-2200',email:'dev@chenpark.com',since:'Feb 2024',
+     work:[{proj:'Unit 4A — Master Bath Custom Tile',addr:'200 Atlantic Ave',date:'Apr 2024',val:'$8,400',status:'done',notes:'Herringbone floor, full-height porcelain'},
+           {proj:'Units 4B–4D Bathroom Tile',addr:'200 Atlantic Ave',date:'Jul 2024',val:'$22,100',status:'done',notes:'Three units — matching tile packages'}]}]},
+  {id:4,fn:'DeShawn',ln:'Williams',trade:'Roofer',phone:'(203) 555-0539',lic:'CT-R-19847',ins:'CNA Insurance',rating:4,status:'Active',
+   stats:{jobs:7,revenue:'$55,200',rating:'4.8',ontime:'86%'},
+   clients:[{id:401,name:'William & Evelyn Marsh',type:'Homeowner',icon:'🏠',addr:'45 Old Post Rd, Darien CT',phone:'(203) 555-4490',email:'emarsh@hotmail.com',since:'Jul 2024',
+     work:[{proj:'Full Roof Replacement — Storm Claim',addr:'45 Old Post Rd',date:'Aug 2024',val:'$18,900',status:'done',notes:'GAF Timberline HDZ, ice & water shield'},
+           {proj:'Chimney Flashing & Sealant',addr:'45 Old Post Rd',date:'Sep 2024',val:'$1,800',status:'done',notes:'Step flashing, crown coat'}]}]},
+];
+let subIdCounter = 5;
+
+window.nxSubsTab = function(n){
+  ['profiles','history','add'].forEach(x=>{
+    document.getElementById('sst-'+x).classList.remove('on');
+    document.getElementById('subs-panel-'+x).style.display='none';
+  });
+  document.getElementById('sst-'+n).classList.add('on');
+  document.getElementById('subs-panel-'+n).style.display='block';
+  if(n==='profiles') renderSubProfiles(SUBS);
+  if(n==='history') renderAllHistory();
+};
+window.nxFilterSubs = function(q){
+  q = q.toLowerCase().trim();
+  renderSubProfiles(q ? SUBS.filter(s=>(s.fn+' '+s.ln).toLowerCase().includes(q)||s.trade.toLowerCase().includes(q)) : SUBS);
+};
+
+function tradeIcon(t){
+  const m={'Electrician':'⚡','Plumber':'🚰','HVAC Technician':'🌡️','Roofer':'🏠','Carpenter / Millwork':'🪵','Tile Setter':'🧱','Flooring Installer':'🪵','Painter':'🖌️','Mason / Concrete':'🏗️','Insulation':'🔩','Drywall':'🧱','Landscaping / Hardscape':'🌿','Demo / Site Prep':'🚧','General Labor':'🔧'};
+  return m[t]||'🔧';
+}
+function sDot(s){ return s==='done'?'var(--grn)':s==='prog'?'var(--gold)':'var(--blu)'; }
+function sSty(s){ return s==='done'?'background:var(--gnd);color:var(--grn)':s==='prog'?'background:var(--gd);color:var(--gold)':'background:var(--bld);color:var(--blu)'; }
+function sLbl(s){ return s==='done'?'Complete':s==='prog'?'In Progress':'In Review'; }
+
+function renderClientBlock(c){
+  return `
+    <div style="background:var(--card2);border:.5px solid var(--bdr2);border-radius:14px;margin-bottom:12px;overflow:hidden">
+      <div style="padding:14px;border-bottom:.5px solid var(--bdr2)">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:40px;height:40px;border-radius:10px;background:var(--gd);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${c.icon}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:14px;font-weight:600">${c.name}</div>
+            <div style="font-size:10px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:2px">${c.type}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:1px">📍 ${c.addr}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">
+          <span style="font-size:10px;background:var(--card);border:.5px solid var(--bdr);border-radius:5px;padding:2px 7px;color:var(--off)">📞 ${c.phone}</span>
+          <span style="font-size:10px;background:var(--card);border:.5px solid var(--bdr);border-radius:5px;padding:2px 7px;color:var(--muted)">Since ${c.since}</span>
+        </div>
+      </div>
+      <div style="padding:12px">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">${c.work.length} Projects</div>
+        ${c.work.map((w,i)=>`
+          <div style="display:flex;gap:10px;padding:9px 0;${i<c.work.length-1?'border-bottom:.5px solid var(--bdr2)':''}">
+            <div style="display:flex;flex-direction:column;align-items:center;padding-top:3px;flex-shrink:0">
+              <div style="width:9px;height:9px;border-radius:50%;background:${sDot(w.status)}"></div>
+              ${i<c.work.length-1?'<div style="width:1px;flex:1;background:var(--bdr2);margin-top:4px;min-height:14px"></div>':''}
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12px;font-weight:600;line-height:1.35">${w.proj}</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:2px">📍 ${w.addr}</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap">
+                <span style="font-size:10px;color:var(--muted)">${w.date}</span>
+                <span style="font-size:11px;color:var(--gold);font-weight:600">${w.val}</span>
+                <span style="font-size:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:2px 6px;border-radius:4px;${sSty(w.status)}">${sLbl(w.status)}</span>
+              </div>
+              ${w.notes?`<div style="font-size:10px;color:var(--off);margin-top:3px;line-height:1.5">${w.notes}</div>`:''}
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function renderSubProfiles(list){
+  const el = document.getElementById('subs-profile-list');
+  if(!list.length){ el.innerHTML=`<div style="text-align:center;padding:40px 20px;color:var(--muted)">No subs found</div>`; return; }
+  el.innerHTML = list.map(s=>{
+    const tw = s.clients.reduce((a,c)=>a+c.work.length,0);
+    return `
+      <div style="background:var(--card);border:.5px solid var(--bdr);border-radius:20px;overflow:hidden;margin-bottom:14px">
+        <div style="background:linear-gradient(135deg,#14120a,#0e0e14);padding:18px;border-bottom:.5px solid var(--bdr2)">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <div style="width:52px;height:52px;border-radius:12px;background:var(--gnd);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;border:2px solid var(--grn)">${tradeIcon(s.trade)}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:15px;font-weight:600">${s.fn} ${s.ln}</div>
+              <div style="font-size:11px;color:var(--grn);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:2px">${s.trade}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:1px">📞 ${s.phone} · Lic: ${s.lic}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:15px">${'⭐'.repeat(Math.round(s.rating))}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">${s.stats.jobs} jobs</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">
+            <div class="sub-stat"><div class="sub-stat-v">${s.stats.jobs}</div><div class="sub-stat-l">Jobs</div></div>
+            <div class="sub-stat"><div class="sub-stat-v" style="font-size:clamp(12px,2vw,17px)">${s.stats.revenue}</div><div class="sub-stat-l">Billed</div></div>
+            <div class="sub-stat"><div class="sub-stat-v">${s.stats.rating}</div><div class="sub-stat-l">Rating</div></div>
+            <div class="sub-stat"><div class="sub-stat-v" style="font-size:clamp(12px,2vw,17px)">${s.stats.ontime}</div><div class="sub-stat-l">On Time</div></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span style="font-size:10px;background:var(--card);border:.5px solid var(--bdr);border-radius:6px;padding:3px 10px;color:var(--off)">🛡️ ${s.ins}</span>
+            <span style="font-size:10px;background:var(--gnd);border:.5px solid rgba(52,199,89,.2);border-radius:6px;padding:3px 10px;color:var(--grn)">${s.status}</span>
+            <span style="font-size:10px;background:var(--card);border:.5px solid var(--bdr);border-radius:6px;padding:3px 10px;color:var(--muted)">${tw} projects</span>
+          </div>
+        </div>
+        <div style="padding:14px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Client Profiles & Work History</div>
+          ${s.clients.map(c=>renderClientBlock(c)).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderAllHistory(){
+  const el = document.getElementById('subs-all-history');
+  const all = [];
+  SUBS.forEach(s=>s.clients.forEach(c=>c.work.forEach(w=>all.push({...w,subName:s.fn+' '+s.ln,subTrade:s.trade,clientName:c.name}))));
+  el.innerHTML = all.map(w=>`
+    <div class="ldc" style="margin-bottom:10px">
+      <div class="ldav" style="background:${w.status==='done'?'var(--gnd)':w.status==='prog'?'var(--gd)':'var(--bld)'};font-size:18px">${w.status==='done'?'✅':w.status==='prog'?'🔨':'🔵'}</div>
+      <div style="flex:1;min-width:0">
+        <div class="ldnm" style="font-size:13px">${w.proj}</div>
+        <div class="ldmt">${w.subName} (${w.subTrade}) · ${w.clientName}</div>
+        <div class="ldno">${w.addr}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:12px;font-weight:600;color:var(--gold)">${w.val}</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:3px">${w.date}</div>
+      </div>
+    </div>`).join('');
+}
+
+window.nxAddSub = function(){
+  const fn=document.getElementById('ns-fn').value.trim(), ln=document.getElementById('ns-ln').value.trim();
+  const trade=document.getElementById('ns-trade').value;
+  if(!fn||!ln){ nxtoast('Enter first and last name'); return; }
+  if(!trade){ nxtoast('Select a trade'); return; }
+  SUBS.unshift({
+    id:subIdCounter++,fn,ln,trade,
+    phone:document.getElementById('ns-ph').value.trim()||'—',
+    lic:document.getElementById('ns-lic').value.trim()||'—',
+    ins:document.getElementById('ns-ins').value.trim()||'—',
+    rating:parseInt(document.getElementById('ns-rating').value)||5,
+    status:'New',
+    stats:{jobs:0,revenue:'$0',rating:'—',ontime:'—'},
+    clients:[]
+  });
+  nxClearSubForm();
+  nxSubsTab('profiles');
+  nxtoast('✓ '+fn+' '+ln+' registered','gold');
+};
+window.nxClearSubForm = function(){
+  ['ns-fn','ns-ln','ns-ph','ns-lic','ns-ins','ns-notes','ns-rating'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=''; });
+  document.getElementById('ns-trade').value='';
+};
+
+/* ══════════════════════════════════════════
+   PROFILE MODE TOGGLE
+══════════════════════════════════════════ */
+window.nxPrMode = function(mode){
+  ['account','screens'].forEach(m=>{
+    document.getElementById('prmode-'+m).classList.toggle('on', m===mode);
+    document.getElementById('pr-panel-'+m).style.display = m===mode ? 'block':'none';
+  });
+  if(mode==='screens') nxInitScreenEditor();
+};
+
+let screenEditorInited = false;
+function nxInitScreenEditor(){
+  if(screenEditorInited) return;
+  screenEditorInited = true;
+  nxBuildTeamMemberEditor();
+  nxBuildEventCardEditor();
+  nxBuildPortalCardEditor();
+  nxBuildConnectLinkEditor();
+  nxRefreshCxPartnerList();
+  nxRefreshCxSubList();
+}
+
+/* ── SCREEN TAB SWITCHER ── */
+window.nxScrTab = function(name, btn){
+  document.querySelectorAll('#pr-panel-screens .pf-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('[id^="scr-panel-"]').forEach(p=>p.style.display='none');
+  document.getElementById('scr-panel-'+name).style.display='block';
+};
+
+/* ══════════════════════════════════════════
+   HOME SCREEN EDITOR
+══════════════════════════════════════════ */
+window.nxApplyHomeScreen = function(){
+  const name = document.getElementById('cx-home-name').value.trim();
+  const loc  = document.getElementById('cx-home-loc').value.trim();
+  const eyebrow = document.getElementById('cx-home-eyebrow').value.trim();
+  const alertTtl = document.getElementById('cx-alert-ttl').value.trim();
+  const alertSub = document.getElementById('cx-alert-sub').value.trim();
+  const alertGoto = document.getElementById('cx-alert-goto').value;
+
+  const heroNameEl = document.querySelector('#s-home .hero-name');
+  const heroLocEl  = document.querySelector('#s-home .hero-loc');
+  const heroEyeEl  = document.querySelector('#s-home .hero-lbl');
+  if(heroNameEl && name) heroNameEl.textContent = name;
+  if(heroLocEl  && loc)  heroLocEl.textContent  = loc;
+  if(heroEyeEl  && eyebrow) heroEyeEl.textContent = eyebrow;
+
+  // Alert banner
+  const alertEl = document.querySelector('#s-home .alert.gold');
+  if(alertEl){
+    const ttlEl = alertEl.querySelector('.alert-ttl');
+    const subEl = alertEl.querySelector('.alert-sub');
+    if(ttlEl && alertTtl) ttlEl.textContent = alertTtl;
+    if(subEl && alertSub) subEl.textContent  = alertSub;
+    alertEl.onclick = function(){ nxgo(alertGoto, document.getElementById('t-'+alertGoto)); };
+  }
+
+  // Hero stat labels
+  const hLabels = document.querySelectorAll('#s-home .hstat-l');
+  ['cx-hs1-lbl','cx-hs2-lbl','cx-hs3-lbl'].forEach((id,i)=>{
+    const v = document.getElementById(id).value.trim();
+    if(hLabels[i] && v) hLabels[i].textContent = v;
+  });
+
+  // Feed items
+  const feedRows = document.querySelectorAll('#s-home .frow .ftxt');
+  ['cx-feed1','cx-feed2','cx-feed3','cx-feed4'].forEach((id,i)=>{
+    const v = document.getElementById(id).value.trim();
+    if(feedRows[i] && v){
+      const parts = v.split(' — ');
+      feedRows[i].innerHTML = parts.length>1 ? `<strong>${parts[0]}</strong> — ${parts.slice(1).join(' — ')}` : v;
+    }
+  });
+  nxtoast('✅ Home screen updated','gold');
+};
+
+/* ══════════════════════════════════════════
+   TEAM SCREEN EDITOR
+══════════════════════════════════════════ */
+const teamMembersData = [
+  {ico:'👔',name:'Daniels Calderon',pos:'Co-Founder · Field Operations · Business Dev',tags:'In the Field,Real Estate Exam,Networking',color:'rc-g',avCol:'av-g',modal:'daniels'},
+  {ico:'👩‍💼',name:'Marta Meregildo',pos:'Co-Founder · HBRA Member · Operations',tags:'HBRA,Admin,Women in Construction',color:'rc-b',avCol:'av-b',modal:'mom'},
+  {ico:'👷',name:'Samuel Meregildo',pos:'Operations & Logistics Lead · Site Supervisor',tags:'Field Ops,Sub Management',color:'rc-gr',avCol:'av-gr',modal:'brother'},
+  {ico:'🔧',name:'Vetted Subcontractors',pos:'HBRA · BBB · CTPOA Vendor Network',tags:'BBB Vetted,HBRA Members',color:'rc-r',avCol:'av-r',modal:'subs'},
+];
+const tagColorCycle = ['tg','tb','tgr','tp','tr'];
+
+function nxBuildTeamMemberEditor(){
+  const el = document.getElementById('team-member-editor');
+  el.innerHTML = teamMembersData.map((m,i)=>`
+    <div class="profile-section" id="tme-${i}" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)">Team Member ${i+1}</div>
+        ${i>0?`<button onclick="nxRemoveTeamMember(${i})" style="background:var(--rdd);color:var(--red);border:none;border-radius:6px;padding:3px 10px;font-size:11px;cursor:pointer">Remove</button>`:''}
+      </div>
+      <div class="frow2" style="gap:8px">
+        <div class="field" style="flex:0 0 70px"><label class="flbl">Icon</label><input type="text" class="fin" id="tme-ico-${i}" value="${m.ico}" style="font-size:22px;text-align:center"></div>
+        <div class="field" style="flex:1"><label class="flbl">Name</label><input type="text" class="fin" id="tme-name-${i}" value="${m.name}"></div>
+      </div>
+      <div class="field"><label class="flbl">Position / Role</label><input type="text" class="fin" id="tme-pos-${i}" value="${m.pos}"></div>
+      <div class="field"><label class="flbl">Tags (comma separated)</label><input type="text" class="fin" id="tme-tags-${i}" value="${m.tags}"></div>
+    </div>`).join('');
+}
+
+window.nxAddTeamMember = function(){
+  teamMembersData.push({ico:'👤',name:'New Member',pos:'Role · Department',tags:'Tag1,Tag2',color:'rc-g',avCol:'av-g',modal:'daniels'});
+  nxBuildTeamMemberEditor();
+};
+window.nxRemoveTeamMember = function(i){
+  teamMembersData.splice(i,1);
+  nxBuildTeamMemberEditor();
+};
+
+window.nxApplyTeamScreen = function(){
+  // Update header
+  const eyebrow = document.getElementById('cx-team-eyebrow').value.trim();
+  const title   = document.getElementById('cx-team-title').value.trim();
+  const sub     = document.getElementById('cx-team-sub').value.trim();
+  const secLbl  = document.getElementById('cx-team-sec-lbl').value.trim();
+  const planLbl = document.getElementById('cx-team-plan-lbl').value.trim();
+  const s = document.getElementById('s-ecosystem');
+  if(eyebrow){ const e=s.querySelector('.peyebrow'); if(e) e.textContent=eyebrow; }
+  if(title)  { const e=s.querySelector('.ptitle');   if(e) e.textContent=title; }
+  if(sub)    { const e=s.querySelector('.psub');     if(e) e.textContent=sub; }
+  const sls = s.querySelectorAll('.slbl');
+  if(sls[0] && secLbl)  sls[0].textContent = secLbl;
+  if(sls[1] && planLbl) sls[1].textContent = planLbl;
+
+  // Sync editor values back to data
+  teamMembersData.forEach((m,i)=>{
+    m.ico  = document.getElementById('tme-ico-'+i)?.value || m.ico;
+    m.name = document.getElementById('tme-name-'+i)?.value || m.name;
+    m.pos  = document.getElementById('tme-pos-'+i)?.value || m.pos;
+    m.tags = document.getElementById('tme-tags-'+i)?.value || m.tags;
+  });
+
+  // Rebuild team cards
+  const teamContainer = s.querySelector('.nxcol.gap');
+  if(teamContainer){
+    const colors = ['rc-g','rc-b','rc-gr','rc-r','rc-p'];
+    const avCols = ['av-g','av-b','av-gr','av-r','av-p'];
+    teamContainer.innerHTML = teamMembersData.map((m,i)=>{
+      const tags = m.tags.split(',').map((t,j)=>`<span class="tag ${tagColorCycle[j%5]}">${t.trim()}</span>`).join('');
+      return `<div class="rcard ${colors[i%5]}" onclick="nxmodal('daniels')">
+        <div class="rava ${avCols[i%5]}">${m.ico}</div>
+        <div class="rinfo"><div class="rname">${m.name}</div><div class="rpos">${m.pos}</div><div class="rtags">${tags}</div></div>
+        <div class="rchev">›</div></div>`;
+    }).join('');
+  }
+  nxtoast('✅ Team screen updated','gold');
+};
+
+/* ══════════════════════════════════════════
+   EVENTS SCREEN EDITOR
+══════════════════════════════════════════ */
+const eventCardsData = [
+  {month:'MAR',day:'3',title:'Multi-Chamber Event @ MoCA / CT Contemporary Art',loc:'Norwalk, CT',goal:'Show app, pitch NEXRU, collect 10 cards minimum',style:'now',tags:'TOMORROW,Business Dev'},
+  {month:'MAR',day:'4',title:'HBRA Fairfield County — General Membership Meeting',loc:'Fairfield County',goal:'Recruit vetted subs, collect licenses + insurance info',style:'normal',tags:'HBRA Member,Sub Recruiting'},
+  {month:'MAR',day:'6–8',title:'CT Home & Remodeling Show',loc:'Hartford Convention Center',goal:'Consumer lead capture — QR code to nexrugroup.com',style:'dim',tags:'Consumer Leads'},
+  {month:'APR',day:'8',title:'NAHREP Fairfield County Event',loc:'Fairfield County, CT',goal:'Agent referral partnerships',style:'dim',tags:'Registered ✓,Agent Network'},
+  {month:'APR',day:'TBD',title:'Real Estate License EXAM',loc:'Connecticut',goal:'Pass this and the entire ecosystem multiplies 10x',style:'dim',tags:'CRITICAL MILESTONE'},
+];
+const evStyleOpts = [{val:'now',lbl:'Highlighted (Now)'},{val:'normal',lbl:'Normal'},{val:'dim',lbl:'Upcoming (Dimmed)'}];
+
+function nxBuildEventCardEditor(){
+  const el = document.getElementById('event-card-editor');
+  el.innerHTML = eventCardsData.map((ev,i)=>`
+    <div class="profile-section" style="margin-bottom:10px" id="ece-${i}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)">Event ${i+1}</div>
+        <button onclick="nxRemoveEventCard(${i})" style="background:var(--rdd);color:var(--red);border:none;border-radius:6px;padding:3px 10px;font-size:11px;cursor:pointer">Remove</button>
+      </div>
+      <div style="display:grid;grid-template-columns:80px 80px 1fr;gap:8px">
+        <div class="field"><label class="flbl">Month</label><input type="text" class="fin" id="ece-mo-${i}" value="${ev.month}"></div>
+        <div class="field"><label class="flbl">Day</label><input type="text" class="fin" id="ece-dy-${i}" value="${ev.day}"></div>
+        <div class="field"><label class="flbl">Title</label><input type="text" class="fin" id="ece-ttl-${i}" value="${ev.title}"></div>
+      </div>
+      <div class="frow2">
+        <div class="field"><label class="flbl">Location</label><input type="text" class="fin" id="ece-loc-${i}" value="${ev.loc}"></div>
+        <div class="field"><label class="flbl">Style</label>
+          <select class="fsel" id="ece-sty-${i}">
+            ${evStyleOpts.map(o=>`<option value="${o.val}"${ev.style===o.val?' selected':''}>${o.lbl}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="field"><label class="flbl">Goal</label><input type="text" class="fin" id="ece-goal-${i}" value="${ev.goal}"></div>
+      <div class="field"><label class="flbl">Tags (comma separated)</label><input type="text" class="fin" id="ece-tags-${i}" value="${ev.tags}"></div>
+    </div>`).join('');
+}
+
+window.nxAddEventCard = function(){
+  eventCardsData.push({month:'',day:'',title:'New Event',loc:'Location TBD',goal:'Goal for this event',style:'dim',tags:''});
+  nxBuildEventCardEditor();
+};
+window.nxRemoveEventCard = function(i){
+  eventCardsData.splice(i,1);
+  nxBuildEventCardEditor();
+};
+
+window.nxApplyEventsScreen = function(){
+  const s = document.getElementById('s-events');
+  // Header
+  const eyebrow = document.getElementById('cx-ev-eyebrow').value.trim();
+  const title   = document.getElementById('cx-ev-title').value.trim();
+  const sub     = document.getElementById('cx-ev-sub').value.trim();
+  if(eyebrow){ const e=s.querySelector('.peyebrow'); if(e) e.textContent=eyebrow; }
+  if(title)  { const e=s.querySelector('.ptitle');   if(e) e.textContent=title; }
+  if(sub)    { const e=s.querySelector('.psub');     if(e) e.textContent=sub; }
+
+  // Sync editor → data
+  eventCardsData.forEach((ev,i)=>{
+    ev.month = document.getElementById('ece-mo-'+i)?.value || '';
+    ev.day   = document.getElementById('ece-dy-'+i)?.value || '';
+    ev.title = document.getElementById('ece-ttl-'+i)?.value || '';
+    ev.loc   = document.getElementById('ece-loc-'+i)?.value || '';
+    ev.goal  = document.getElementById('ece-goal-'+i)?.value || '';
+    ev.style = document.getElementById('ece-sty-'+i)?.value || 'dim';
+    ev.tags  = document.getElementById('ece-tags-'+i)?.value || '';
+  });
+
+  // Rebuild event cards (replace everything between slbl sections)
+  const edBoxStyles = ['ed-g','ed-b','ed-b','ed-gr','ed-m','ed-m'];
+  const newHtml = eventCardsData.map((ev,i)=>{
+    const styleClass = ev.style==='now'?'now ecard':ev.style==='dim'?'dim ecard':'ecard';
+    const tags = ev.tags.split(',').filter(Boolean).map((t,j)=>`<span class="tag ${tagColorCycle[j%5]}">${t.trim()}</span>`).join('');
+    return `<div class="${styleClass}">
+      <div class="edbox ${edBoxStyles[i%6]}"><div class="emo">${ev.month}</div><div class="edy">${ev.day}</div></div>
+      <div class="einfo">
+        <div class="ename">${ev.title}</div>
+        <div class="eloc">📍 ${ev.loc}</div>
+        <div class="egoal">🎯 ${ev.goal}</div>
+        ${tags?`<div class="etags">${tags}</div>`:''}
+      </div></div>`;
+  }).join('');
+
+  // Replace the dynamic event area (before the CBNA prep section)
+  const prep = s.querySelector('.prep');
+  if(prep){
+    // Remove all ecards before prep
+    const existingCards = s.querySelectorAll('.ecard');
+    existingCards.forEach(c=>c.remove());
+    s.querySelectorAll('.slbl').forEach((sl,i)=>{ if(i>0) sl.remove(); });
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = newHtml;
+    while(tempDiv.firstChild) prep.before(tempDiv.firstChild);
+  }
+  nxtoast('✅ Events screen updated','gold');
+};
+
+/* ══════════════════════════════════════════
+   LEADS SCREEN EDITOR
+══════════════════════════════════════════ */
+window.nxApplyLeadsScreen = function(){
+  const s = document.getElementById('s-leads');
+  const eyebrow = document.getElementById('cx-ld-eyebrow').value.trim();
+  const title   = document.getElementById('cx-ld-title').value.trim();
+  const sub     = document.getElementById('cx-ld-sub').value.trim();
+  if(eyebrow){ const e=s.querySelector('.peyebrow'); if(e) e.textContent=eyebrow; }
+  if(title)  { const e=s.querySelector('.ptitle');   if(e) e.textContent=title; }
+  if(sub)    { const e=s.querySelector('.psub');     if(e) e.textContent=sub; }
+
+  // Rebuild "Where We Met" dropdown
+  const evSel = document.getElementById('lf-ev');
+  const evLines = document.getElementById('cx-ld-events').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  evSel.innerHTML = '<option value="">Select event...</option>' + evLines.map(l=>`<option>${l}</option>`).join('');
+
+  // Rebuild Contact Type dropdown
+  const typeSel = document.getElementById('lf-ty');
+  const tyLines = document.getElementById('cx-ld-types').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  typeSel.innerHTML = '<option value="">Select type...</option>' + tyLines.map(l=>`<option>${l}</option>`).join('');
+
+  nxtoast('✅ Leads screen updated','gold');
+};
+
+/* ══════════════════════════════════════════
+   LISTS SCREEN EDITOR
+══════════════════════════════════════════ */
+window.nxApplyListsScreen = function(){
+  const s = document.getElementById('s-lists');
+  const eyebrow = document.getElementById('cx-lt-eyebrow').value.trim();
+  const title   = document.getElementById('cx-lt-title').value.trim();
+  const sub     = document.getElementById('cx-lt-sub').value.trim();
+  if(eyebrow){ const e=s.querySelector('.peyebrow'); if(e) e.textContent=eyebrow; }
+  if(title)  { const e=s.querySelector('.ptitle');   if(e) e.textContent=title; }
+  if(sub)    { const e=s.querySelector('.psub');     if(e) e.textContent=sub; }
+
+  // Update calendly card
+  const cardTtl = document.getElementById('cx-lt-card-ttl').value.trim();
+  const cardDsc = document.getElementById('cx-lt-card-dsc').value.trim();
+  const calUrl  = document.getElementById('cx-lt-cal-url').value.trim();
+  const calLink = s.querySelector('a[href*="calendly"]');
+  if(calLink){
+    if(calUrl) calLink.href = calUrl;
+    const ttlEl = calLink.querySelector('[style*="Cormorant"]') || calLink.querySelectorAll('div')[3];
+    const dscEl = calLink.querySelectorAll('div')[4];
+    // Find by text search
+    calLink.querySelectorAll('div').forEach(d=>{
+      if(d.style.fontFamily && d.style.fontFamily.includes('Cormorant') && cardTtl) d.textContent=cardTtl;
+    });
+    calLink.querySelectorAll('div').forEach(d=>{
+      if(d.style.fontSize==='12px' && cardDsc) d.textContent=cardDsc;
+    });
+  }
+
+  // Create template lists
+  const templates = document.getElementById('cx-lt-templates').value.split('\n').filter(Boolean);
+  templates.forEach(line=>{
+    const parts = line.split('|');
+    if(parts.length < 2) return;
+    const [name, cat, itemsStr=''] = parts;
+    const items = itemsStr.split(',').filter(Boolean).map(t=>({id:Date.now()+Math.random(),text:t.trim(),done:false}));
+    if(!nxLists.find(l=>l.name===name.trim())){
+      nxLists.push({id:++listIdCounter, name:name.trim(), cat:cat.trim(), items});
+    }
+  });
+  renderLists();
+  nxtoast('✅ Lists screen updated','gold');
+};
+
+/* ══════════════════════════════════════════
+   PORTALS SCREEN EDITOR
+══════════════════════════════════════════ */
+const portalCardsData = [
+  {ico:'👤',name:'Client Portal',dsc:'Project timeline, photos, documents, budget',url:'https://nexrugroup.com/products/nexru-group-2026-asset-light-management-portfolio',color:'pc-g'},
+  {ico:'🔧',name:'Contractor Portal',dsc:'Work orders, daily logs, invoices, photos',url:'',color:'pc-b'},
+  {ico:'🏘️',name:'MLS Access',dsc:'Live listings, distressed, off-market',url:'',color:'pc-gr'},
+  {ico:'🏗️',name:'3D Design Portal',dsc:'Renders, virtual showroom, approvals',url:'',color:'pc-p'},
+];
+
+function nxBuildPortalCardEditor(){
+  const el = document.getElementById('portal-card-editor');
+  const colorOpts = [{v:'pc-g',l:'Gold'},{v:'pc-b',l:'Blue'},{v:'pc-gr',l:'Green'},{v:'pc-p',l:'Purple'}];
+  el.innerHTML = portalCardsData.map((p,i)=>`
+    <div style="background:var(--card2);border:.5px solid var(--bdr2);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Portal Card ${i+1}</div>
+      <div style="display:grid;grid-template-columns:60px 1fr;gap:8px">
+        <div class="field"><label class="flbl">Icon</label><input type="text" class="fin" id="pce-ico-${i}" value="${p.ico}" style="font-size:22px;text-align:center"></div>
+        <div class="field"><label class="flbl">Portal Name</label><input type="text" class="fin" id="pce-name-${i}" value="${p.name}"></div>
+      </div>
+      <div class="field"><label class="flbl">Description</label><input type="text" class="fin" id="pce-dsc-${i}" value="${p.dsc}"></div>
+      <div class="frow2">
+        <div class="field"><label class="flbl">URL (blank = toast)</label><input type="text" class="fin" id="pce-url-${i}" value="${p.url}"></div>
+        <div class="field"><label class="flbl">Color</label>
+          <select class="fsel" id="pce-col-${i}">
+            ${colorOpts.map(o=>`<option value="${o.v}"${p.color===o.v?' selected':''}>${o.l}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+window.nxApplyPortalsScreen = function(){
+  const s = document.getElementById('s-portals');
+  // Header
+  const eyebrow = document.getElementById('cx-po-eyebrow').value.trim();
+  const title   = document.getElementById('cx-po-title').value.trim();
+  const sub     = document.getElementById('cx-po-sub').value.trim();
+  if(eyebrow){ const e=s.querySelector('.peyebrow'); if(e) e.textContent=eyebrow; }
+  if(title)  { const e=s.querySelector('.ptitle');   if(e) e.textContent=title; }
+  if(sub)    { const e=s.querySelector('.psub');     if(e) e.textContent=sub; }
+
+  // Membership card
+  const mcLbl  = document.getElementById('cx-po-mc-lbl').value.trim();
+  const mcName = document.getElementById('cx-po-mc-name').value.trim();
+  const mcLoc  = document.getElementById('cx-po-mc-loc').value.trim();
+  const mcBdgs = document.getElementById('cx-po-mc-badges').value.split(',').map(b=>b.trim()).filter(Boolean);
+  const mc = s.querySelector('.mcard');
+  if(mc){
+    const l=mc.querySelector('.mc-l'); const n=mc.querySelector('.mc-n'); const r=mc.querySelector('.mc-r'); const bg=mc.querySelector('.mcbdgs');
+    if(l && mcLbl)  l.textContent=mcLbl;
+    if(n && mcName) n.textContent=mcName;
+    if(r && mcLoc)  r.textContent=mcLoc;
+    if(bg && mcBdgs.length){
+      const bgColors=['mcb-g','mcb-gr','mcb-b','mcb-g','mcb-gr'];
+      bg.innerHTML=mcBdgs.map((b,i)=>`<span class="mcb ${bgColors[i%3]}">${b}</span>`).join('');
+    }
+  }
+
+  // Portal cards
+  portalCardsData.forEach((p,i)=>{
+    p.ico  = document.getElementById('pce-ico-'+i)?.value || p.ico;
+    p.name = document.getElementById('pce-name-'+i)?.value || p.name;
+    p.dsc  = document.getElementById('pce-dsc-'+i)?.value || p.dsc;
+    p.url  = document.getElementById('pce-url-'+i)?.value || '';
+    p.color= document.getElementById('pce-col-'+i)?.value || p.color;
+  });
+  const pGrid = s.querySelector('.nx4.gap');
+  if(pGrid){
+    const cards = pGrid.querySelectorAll('.pcrd:not(.pcwide)');
+    portalCardsData.forEach((p,i)=>{
+      if(cards[i]){
+        const ico=cards[i].querySelector('.pcico'); const nm=cards[i].querySelector('.pcnm'); const dc=cards[i].querySelector('.pcdsc');
+        if(ico) ico.textContent=p.ico;
+        if(nm)  nm.textContent=p.name;
+        if(dc)  dc.textContent=p.dsc;
+        cards[i].className = 'pcrd '+p.color;
+        cards[i].onclick = p.url ? ()=>window.open(p.url,'_blank') : ()=>nxtoast(p.name+' portal');
+      }
+    });
+  }
+  nxtoast('✅ Portals screen updated','gold');
+};
+
+/* ══════════════════════════════════════════
+   CONNECT SCREEN EDITOR
+══════════════════════════════════════════ */
+const connectLinksData = [
+  {ico:'🏢',lbl:'Main Website',url:'https://nexrugroup.com',sublbl:'nexrugroup.com'},
+  {ico:'📂',lbl:'Live Portfolio',url:'https://nexrugroup.com/products/nexru-group-2026-asset-light-management-portfolio',sublbl:'nexrugroup.com → Portfolio'},
+  {ico:'⭐',lbl:'Partner Ecosystem',url:'',sublbl:'Share sponsor directory'},
+];
+
+function nxBuildConnectLinkEditor(){
+  const el = document.getElementById('connect-link-editor');
+  el.innerHTML = connectLinksData.map((lk,i)=>`
+    <div style="background:var(--card2);border:.5px solid var(--bdr2);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Link ${i+1}</div>
+      <div style="display:grid;grid-template-columns:50px 1fr 1fr;gap:8px">
+        <div class="field"><label class="flbl">Icon</label><input type="text" class="fin" id="cle-ico-${i}" value="${lk.ico}" style="font-size:18px;text-align:center"></div>
+        <div class="field"><label class="flbl">Label</label><input type="text" class="fin" id="cle-lbl-${i}" value="${lk.lbl}"></div>
+        <div class="field"><label class="flbl">Sub-label</label><input type="text" class="fin" id="cle-sub-${i}" value="${lk.sublbl}"></div>
+      </div>
+      <div class="field"><label class="flbl">URL (blank = toast)</label><input type="text" class="fin" id="cle-url-${i}" value="${lk.url}" placeholder="https://..."></div>
+    </div>`).join('');
+}
+
+window.nxApplyConnectScreen = function(){
+  const s = document.getElementById('s-qr');
+  // Hero card
+  const avatar  = document.getElementById('cx-qr-avatar').value.trim();
+  const name    = document.getElementById('cx-qr-name').value.trim();
+  const title   = document.getElementById('cx-qr-title').value.trim();
+  const phone   = document.getElementById('cx-qr-phone').value.trim();
+  const email   = document.getElementById('cx-qr-email').value.trim();
+  const web     = document.getElementById('cx-qr-web').value.trim();
+  const loc     = document.getElementById('cx-qr-loc').value.trim();
+  const cta     = document.getElementById('cx-qr-cta').value.trim();
+  const ctaUrl  = document.getElementById('cx-qr-cta-url').value.trim();
+
+  const av = s.querySelector('.connect-av'); if(av && avatar) av.textContent=avatar;
+  const nm = s.querySelector('.connect-name'); if(nm && name) nm.textContent=name;
+  const tl = s.querySelector('.connect-title'); if(tl && title) tl.textContent=title;
+  const rows = s.querySelectorAll('.ci-val');
+  if(rows[0] && phone) rows[0].textContent=phone;
+  if(rows[1] && email) rows[1].textContent=email;
+  if(rows[2] && web)   rows[2].textContent=web;
+  if(rows[3] && loc)   rows[3].textContent=loc;
+  const ctaEl = s.querySelector('.connect-cta');
+  if(ctaEl){ if(cta) ctaEl.textContent='🔗  '+cta; if(ctaUrl) ctaEl.href=ctaUrl; }
+
+  // Quick links
+  connectLinksData.forEach((lk,i)=>{
+    lk.ico    = document.getElementById('cle-ico-'+i)?.value || lk.ico;
+    lk.lbl    = document.getElementById('cle-lbl-'+i)?.value || lk.lbl;
+    lk.sublbl = document.getElementById('cle-sub-'+i)?.value || lk.sublbl;
+    lk.url    = document.getElementById('cle-url-'+i)?.value || '';
+  });
+  const lcards = s.querySelectorAll('.lcard');
+  connectLinksData.forEach((lk,i)=>{
+    if(!lcards[i]) return;
+    const ico=lcards[i].querySelector('.lcard-ico'); const lbl=lcards[i].querySelector('.lcard-lbl'); const sub=lcards[i].querySelector('.lcard-url');
+    if(ico) ico.textContent=lk.ico;
+    if(lbl) lbl.textContent=lk.lbl;
+    if(sub) sub.textContent=lk.sublbl;
+    lcards[i].onclick = lk.url ? ()=>window.open(lk.url,'_blank') : ()=>nxtoast(lk.lbl+' link','gold');
+  });
+  nxtoast('✅ Connect screen updated','gold');
+};
+
+/* ══════════════════════════════════════════
+   PARTNERS SCREEN EDITOR
+══════════════════════════════════════════ */
+window.nxCxAddPartner = function(){
+  const ico = document.getElementById('np-ico').value.trim() || '🏢';
+  const biz = document.getElementById('np-biz').value.trim();
+  const cat = document.getElementById('np-cat').value;
+  const color = document.getElementById('np-color').value;
+  const dsc = document.getElementById('np-dsc').value.trim();
+  if(!biz){ nxtoast('Enter a business name'); return; }
+  const bdgMap = {'pc-gold':'background:var(--gd);color:var(--gold)','pc-blue':'background:var(--bld);color:var(--blu)','pc-green':'background:var(--gnd);color:var(--grn)','pc-pur':'background:var(--pud);color:var(--pur)','pc-red':'background:var(--rdd);color:var(--red)','pc-ora':'background:var(--ord);color:var(--ora)'};
+  PARTNERS.push({cat, color, ico, bdg: bdgMap[color]||bdgMap['pc-gold'], biz, dsc: dsc||'Partner business'});
+  document.getElementById('np-ico').value='';
+  document.getElementById('np-biz').value='';
+  document.getElementById('np-dsc').value='';
+  renderPartners('all');
+  nxRefreshCxPartnerList();
+  nxtoast('✅ Partner added: '+biz,'gold');
+};
+
+function nxRefreshCxPartnerList(){
+  const el = document.getElementById('cx-partner-list');
+  const cnt = document.getElementById('cx-partner-count');
+  if(cnt) cnt.textContent = PARTNERS.length;
+  if(!el) return;
+  el.innerHTML = PARTNERS.slice(-10).reverse().map((p,i)=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:.5px solid var(--bdr2)">
+      <div style="font-size:20px;width:30px;text-align:center">${p.ico}</div>
+      <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${p.biz}</div><div style="font-size:10px;color:var(--muted)">${p.cat}</div></div>
+      <button onclick="PARTNERS.splice(PARTNERS.length-1-${i},1);renderPartners('all');nxRefreshCxPartnerList()" style="background:var(--rdd);color:var(--red);border:none;border-radius:6px;padding:3px 8px;font-size:10px;cursor:pointer">✕</button>
+    </div>`).join('');
+}
+
+window.nxApplyPartnersScreen = function(){
+  const s = document.getElementById('s-partners');
+  const eyebrow = document.getElementById('cx-pa-eyebrow').value.trim();
+  const title   = document.getElementById('cx-pa-title').value.trim();
+  const sub     = document.getElementById('cx-pa-sub').value.trim();
+  if(eyebrow){ const e=s.querySelector('.peyebrow'); if(e) e.textContent=eyebrow; }
+  if(title)  { const e=s.querySelector('.ptitle');   if(e) e.textContent=title; }
+  if(sub)    { const e=s.querySelector('.psub');     if(e) e.textContent=sub; }
+  nxtoast('✅ Partners screen updated','gold');
+};
+
+/* ══════════════════════════════════════════
+   SUBS SCREEN EDITOR
+══════════════════════════════════════════ */
+window.nxCxAddSub = function(){
+  const fn    = document.getElementById('cx-sb-fn').value.trim();
+  const ln    = document.getElementById('cx-sb-ln').value.trim();
+  const trade = document.getElementById('cx-sb-trade').value;
+  const phone = document.getElementById('cx-sb-ph').value.trim();
+  if(!fn||!ln){ nxtoast('Enter first and last name'); return; }
+  if(!trade){ nxtoast('Select a trade'); return; }
+  SUBS.unshift({id:subIdCounter++,fn,ln,trade,phone:phone||'—',lic:'—',ins:'—',rating:5,status:'New',stats:{jobs:0,revenue:'$0',rating:'—',ontime:'—'},clients:[]});
+  document.getElementById('cx-sb-fn').value='';
+  document.getElementById('cx-sb-ln').value='';
+  document.getElementById('cx-sb-ph').value='';
+  document.getElementById('cx-sb-trade').value='';
+  renderSubProfiles(SUBS);
+  nxRefreshCxSubList();
+  nxtoast('✅ Sub registered: '+fn+' '+ln,'gold');
+};
+
+function nxRefreshCxSubList(){
+  const el = document.getElementById('cx-sub-list');
+  const cnt = document.getElementById('cx-sub-count');
+  if(cnt) cnt.textContent = SUBS.length;
+  if(!el) return;
+  el.innerHTML = SUBS.map((s,i)=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:.5px solid var(--bdr2)">
+      <div style="font-size:20px;width:30px;text-align:center">${tradeIcon(s.trade)}</div>
+      <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${s.fn} ${s.ln}</div><div style="font-size:10px;color:var(--muted)">${s.trade} · ${s.status}</div></div>
+      <button onclick="SUBS.splice(${i},1);renderSubProfiles(SUBS);nxRefreshCxSubList()" style="background:var(--rdd);color:var(--red);border:none;border-radius:6px;padding:3px 8px;font-size:10px;cursor:pointer">✕</button>
+    </div>`).join('');
+}
+
+window.nxApplySubsScreen = function(){
+  const s = document.getElementById('s-subs');
+  const eyebrow = document.getElementById('cx-sb-eyebrow').value.trim();
+  const title   = document.getElementById('cx-sb-title').value.trim();
+  const sub     = document.getElementById('cx-sb-sub').value.trim();
+  if(eyebrow){ const e=s.querySelector('.peyebrow'); if(e) e.textContent=eyebrow; }
+  if(title)  { const e=s.querySelector('.ptitle');   if(e) e.textContent=title; }
+  if(sub)    { const e=s.querySelector('.psub');     if(e) e.textContent=sub; }
+  renderSubProfiles(SUBS);
+  nxRefreshCxSubList();
+  nxtoast('✅ Subs screen updated','gold');
+};
+
+/* ── PROFILE SAVE ── */
+window.nxSaveProfile = function(){
+  // Sync KPIs to dashboard
+  const kpiMap = {'pr-kpi-proj':'kpi-projects','pr-kpi-clients':'kpi-clients','pr-kpi-rev':'kpi-revenue','pr-kpi-rating':'kpi-rating'};
+  Object.entries(kpiMap).forEach(([from,to])=>{
+    const fromEl=document.getElementById(from), toEl=document.getElementById(to);
+    if(fromEl&&toEl&&fromEl.value.trim()) toEl.textContent=fromEl.value.trim();
+  });
+  nxtoast('✓ Profile saved','gold');
+};
+
+/* ── THEME ── */
+const themes = {
+  nexru_dark:  {bg:'#080809',card:'#131318',gold:'#c9a84c'},
+  midnight_blue:{bg:'#060810',card:'#0d1020',gold:'#4a90ff'},
+  forest:      {bg:'#060a07',card:'#0d1510',gold:'#34c759'},
+  ember:       {bg:'#0a0604',card:'#180d08',gold:'#ff6b35'},
+  slate:       {bg:'#080c10',card:'#121820',gold:'#8bb8d4'},
+};
+window.nxApplyTheme = function(t){
+  const th = themes[t];
+  if(!th) return;
+  const app = document.getElementById('app');
+  app.style.setProperty('--blk',th.bg);
+  app.style.setProperty('--card',th.card);
+  app.style.setProperty('--gold',th.gold);
+  nxtoast('Theme applied: '+t.replace(/_/g,' '),'gold');
+};
+window.nxApplyAccent = function(hex){
+  document.getElementById('app').style.setProperty('--gold',hex);
+  nxtoast('Accent color updated','gold');
+};
+
+/* ── INIT ── */
+renderUploads();
+renderLists();
+renderPartners('all');
+renderSubProfiles(SUBS);
+renderLeads();
+
+// Auto-populate lead pipeline summary
+const psum = document.getElementById('lead-pipeline-summary');
+if(psum) psum.textContent = LEADS_DB.length+' total · '+LEADS_DB.filter(l=>l.stage==='won').length+' won';
+
+setTimeout(()=>nxtoast('📅 CBNA Wednesday — show the Team screen first','gold'), 1200);
+
+})();
+</script>
+</body>
+</html>
